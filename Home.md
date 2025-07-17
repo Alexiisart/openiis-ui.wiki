@@ -33,8 +33,6 @@
 - [**Alert Modal**](https://github.com/Alexiisart/openiis-ui/wiki/Alert-Modal) - Modales de alerta y confirmación
 - [**Toast**](https://github.com/Alexiisart/openiis-ui/wiki/Toast) - Notificaciones temporales
 - [**Confirm Modal**](https://github.com/Alexiisart/openiis-ui/wiki/Confirm-Modal) - Diálogos de confirmación
-- [**Notifications**](https://github.com/Alexiisart/openiis-ui/wiki/Notifications) - Notificaciones
-
 #### 🔘 Botones y Controles
 
 - [**Button**](https://github.com/Alexiisart/openiis-ui/wiki/Button) - Botones con múltiples variantes y estados
