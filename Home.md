@@ -79,7 +79,7 @@
 ### ⚙️ Servicios y Utilidades
 
 - [**Theme Service**](https://github.com/Alexiisart/openiis-ui/wiki/Theme-Service) - Gestión de temas claro/oscuro
-- [**Mode Service**](https://github.com/Alexiisart/openiis-ui/wiki/Mode-Service) - Gestión de modos de aplicación
+- [**Dark Mode Service**](https://github.com/Alexiisart/openiis-ui/wiki/Mode-Service) - Gestión de modos de aplicación
 - [**Scroll Service**](https://github.com/Alexiisart/openiis-ui/wiki/Scroll-Service) - Utilidades de scroll
 - [**SVG Icon Service**](https://github.com/Alexiisart/openiis-ui/wiki/SVG-Icon-Service) - Gestión de iconos SVG
 - [**Upload Service**](https://github.com/Alexiisart/openiis-ui/wiki/Upload-Service) - Manejo de archivos
@@ -181,17 +181,6 @@ export class AppComponent {
 - **Navegación por teclado** optimizada
 - **Screen reader** friendly
 - **Alto contraste** compatible
-
----
-
-## 📖 Navegación de la Documentación
-
-| Tipo               | Enlace                                 | Descripción                           |
-| ------------------ | -------------------------------------- | ------------------------------------- |
-| 🚀 **Inicio**      | [Guía de Inicio](./getting-started.md) | Configuración y primeros pasos        |
-| 🧩 **Componentes** | [Ver todos](./components/)             | Documentación completa de componentes |
-| ⚙️ **Servicios**   | [Ver todos](./services/)               | Utilidades y servicios disponibles    |
-| 💡 **Ejemplos**    | [Ver ejemplos](./examples.md)          | Casos de uso reales                   |
 
 ---
 
