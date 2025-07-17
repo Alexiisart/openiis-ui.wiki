@@ -24,7 +24,7 @@
 
 ### 🚀 Primeros Pasos
 
-- [**Guía de Inicio Rápido**](../README.md) - Instalación, configuración y primeros pasos
+- [**Guía de Inicio Rápido**](./start.md) - Instalación, configuración y primeros pasos
 
 ### 🧩 Componentes por Categoría
 
@@ -33,12 +33,16 @@
 - [**Alert Modal**](./components/alert-modal.md) - Modales de alerta y confirmación
 - [**Toast**](./components/toast.md) - Notificaciones temporales
 - [**Confirm Modal**](./components/confirm-modal.md) - Diálogos de confirmación
+- [**Notifications**](./components/notifications.md) - Notificaciones
 
 #### 🔘 Botones y Controles
 
 - [**Button**](./components/button.md) - Botones con múltiples variantes y estados
 - [**Button Group**](./components/button-group.md) - Agrupación de botones
 - [**FAB**](./components/fab.md) - Floating Action Button
+- [**Switch**](./components/switch.md) - Interruptores toggle
+- [**Radios**](./components/radios.md) - Botones de radio
+- [**Checkboxes**](./components/checkboxes.md) - Casillas de verificación
 
 #### 📝 Formularios y Inputs
 
@@ -47,7 +51,6 @@
 - [**Search Input**](./components/search-input.md) - Campo de búsqueda optimizado
 - [**Checkbox**](./components/checkbox.md) - Casillas de verificación
 - [**Radio Button**](./components/radio-button.md) - Botones de radio
-- [**Switch**](./components/switch.md) - Interruptores toggle
 
 #### 📋 Selección y Navegación
 
@@ -72,6 +75,7 @@
 
 - [**Spinner**](./components/spinner.md) - Indicadores de carga
 - [**Empty State**](./components/empty-state.md) - Estados vacíos
+- [**States**](./components/states.md) - Estados
 
 #### 🖼️ Multimedia y Archivos
 
@@ -80,6 +84,7 @@
 #### 🔧 Modales y Overlay
 
 - [**Modal**](./components/modal.md) - Modales reutilizables
+- [**Tooltips**](./components/tooltips.md) - Información contextual
 
 ### ⚙️ Servicios y Utilidades
 
