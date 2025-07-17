@@ -24,13 +24,13 @@
 
 ### 🚀 Primeros Pasos
 
-- [**Guía de Inicio Rápido**](./start.md) - Instalación, configuración y primeros pasos
+- [**Guía de Inicio Rápido**](https://github.com/Alexiisart/openiis-ui/wiki/Guia-Rapida) - Instalación, configuración y primeros pasos
 
 ### 🧩 Componentes por Categoría
 
 #### 🚨 Alertas y Notificaciones
 
-- [**Alert Modal**](./Alert-Modal.md) - Modales de alerta y confirmación
+- [**Alert Modal**](https://github.com/Alexiisart/openiis-ui/wiki/Alert-Modal) - Modales de alerta y confirmación
 - [**Toast**](./components/toast.md) - Notificaciones temporales
 - [**Confirm Modal**](./components/confirm-modal.md) - Diálogos de confirmación
 - [**Notifications**](./components/notifications.md) - Notificaciones
