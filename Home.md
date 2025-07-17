@@ -33,6 +33,7 @@
 - [**Alert Modal**](https://github.com/Alexiisart/openiis-ui/wiki/Alert-Modal) - Modales de alerta y confirmación
 - [**Toast**](https://github.com/Alexiisart/openiis-ui/wiki/Toast) - Notificaciones temporales
 - [**Confirm Modal**](https://github.com/Alexiisart/openiis-ui/wiki/Confirm-Modal) - Diálogos de confirmación
+
 #### 🔘 Botones y Controles
 
 - [**Button**](https://github.com/Alexiisart/openiis-ui/wiki/Button) - Botones con múltiples variantes y estados
@@ -47,8 +48,6 @@
 - [**Input**](https://github.com/Alexiisart/openiis-ui/wiki/Input) - Campos de texto con validación avanzada
 - [**Date Input**](https://github.com/Alexiisart/openiis-ui/wiki/Date-Input) - Selector de fechas
 - [**Search Input**](https://github.com/Alexiisart/openiis-ui/wiki/Search-Input) - Campo de búsqueda optimizado
-- [**Checkbox**](https://github.com/Alexiisart/openiis-ui/wiki/Checkbox) - Casillas de verificación
-- [**Radio Button**](https://github.com/Alexiisart/openiis-ui/wiki/Radio-Button) - Botones de radio
 
 #### 📋 Selección y Navegación
 
