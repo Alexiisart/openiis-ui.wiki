@@ -1,4 +1,4 @@
-# RadioButtonComponent
+# Radio Button Component
 
 Componente Radio Button elegante y accesible que permite a los usuarios seleccionar una opción de un grupo mutuamente excluyente.
 
