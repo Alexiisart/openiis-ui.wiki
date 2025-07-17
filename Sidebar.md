@@ -1,4 +1,4 @@
-# Openiis Sidebar Component
+# Sidebar Component
 
 ## Descripción
 
