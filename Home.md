@@ -186,14 +186,8 @@ export class AppComponent {
 
 ## 🤝 Contribuir
 
-Para contribuir ve a <a href="../README.md"><strong> Contribución</strong></a>
+Para contribuir ve a <a href="https://github.com/Alexiisart/openiis-ui/wiki/Contributing"><strong> Contribución</strong></a>
 
 ## 📄 Licencia
 
-Este proyecto está bajo la Licencia MIT. Ver el archivo [LICENSE](../LICENSE.md) para más detalles.
-
----
-
-<div align="center">
-  <p><strong>🚀 ¡Comienza ahora con la <a href="../README.md">Guía de Inicio Rápido</a>!</strong></p>
-</div>
+Este proyecto está bajo la Licencia MIT. Ver el archivo [LICENSE](https://github.com/Alexiisart/openiis-ui/wiki/license) para más detalles.
