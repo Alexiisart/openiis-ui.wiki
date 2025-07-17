@@ -24,8 +24,7 @@
 
 ### 🚀 Primeros Pasos
 
-- [**Guía de Inicio Rápido**](./getting-started.md) - Instalación, configuración y primeros pasos
-- [**Ejemplos Prácticos**](./examples.md) - Aplicaciones reales y casos de uso
+- [**Guía de Inicio Rápido**](../README.md) - Instalación, configuración y primeros pasos
 
 ### 🧩 Componentes por Categoría
 
