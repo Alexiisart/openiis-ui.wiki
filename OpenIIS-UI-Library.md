@@ -30,7 +30,7 @@
 
 #### 🚨 Alertas y Notificaciones
 
-- [**Alert Modal**](./components/alert-modal.md) - Modales de alerta y confirmación
+- [**Alert Modal**](./Alert-Modal.md) - Modales de alerta y confirmación
 - [**Toast**](./components/toast.md) - Notificaciones temporales
 - [**Confirm Modal**](./components/confirm-modal.md) - Diálogos de confirmación
 - [**Notifications**](./components/notifications.md) - Notificaciones
