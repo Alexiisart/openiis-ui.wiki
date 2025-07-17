@@ -1,4 +1,4 @@
-# Openiis Button Component
+# Button Component
 
 El `OpeniisButtonComponent` es un componente de botón altamente configurable y reutilizable que incluye todos los tipos de botones necesarios para el proyecto.
 
