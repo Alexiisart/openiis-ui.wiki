@@ -25,24 +25,24 @@ El componente `OpeniisSpinnerComponent` es un indicador de carga altamente confi
 
 ## Props
 
-| Prop           | Tipo       | Default                   | Descripción                                                                       |
-| -------------- | ---------- | ------------------------- | --------------------------------------------------------------------------------- | ---------- | ---------------------------------------------- | ------ | ------------------- | ------- | ----------- | ---------------------------- |
-| `variant`      | `"circle"  | "dots"                    | "bars"                                                                            | "pulse"    | "wave"                                         | "ring" | "bounce"            | "fade"` | `"circle"`  | Variante visual del spinner. |
-| `size`         | `"xs"      | "sm"                      | "md"                                                                              | "lg"       | "xl"`                                          | `"md"` | Tamaño predefinido. |
-| `color`        | `"primary" | "secondary"               | "success"                                                                         | "warning"  | "danger"                                       | "info" | "light"             | "dark"` | `"primary"` | Color principal del spinner. |
-| `speed`        | `"slow"    | "normal"                  | "fast"`                                                                           | `"normal"` | Velocidad de la animación.                     |
-| `text`         | `string`   | `undefined`               | Texto que se muestra bajo (o al lado de) la animación.                            |
-| `overlay`      | `boolean`  | `false`                   | Muestra el spinner como overlay a pantalla completa.                              |
-| `overlayColor` | `string`   | `'rgba(255,255,255,0.8)'` | Color de fondo del overlay.                                                       |
-| `customSize`   | `string`   | `undefined`               | Sobrescribe `--spinner-size` con cualquier unidad (`px`, `rem`, etc.).            |
-| `customColor`  | `string`   | `undefined`               | Sobrescribe `--spinner-color` con cualquier color CSS.                            |
-| `customSpeed`  | `string`   | `undefined`               | Sobrescribe `--spinner-speed` (ej. `750ms`).                                      |
-| `centered`     | `boolean`  | `false`                   | Hace que el spinner se centre vertical y horizontalmente dentro de su contenedor. |
-| `inline`       | `boolean`  | `false`                   | Muestra el spinner inline con el texto o contenido adyacente.                     |
-| `visible`      | `boolean`  | `true`                    | Controla la visibilidad sin destruir el componente.                               |
-| `ariaLabel`    | `string`   | `'Cargando...'`           | Etiqueta de accesibilidad.                                                        |
-| `ariaLive`     | `"polite"  | "assertive"               | "off"`                                                                            | `"polite"` | Estrategia ARIA de anuncio de actualizaciones. |
-| `role`         | `string`   | `'status'`                | Rol ARIA del contenedor.                                                          |
+| Prop           | Tipo                                                                                            | Default                   | Descripción                                                            |
+| -------------- | ----------------------------------------------------------------------------------------------- | ------------------------- | ---------------------------------------------------------------------- |
+| `variant`      | `"circle" \| "dots" \| "bars" \| "pulse" \| "wave" \| "ring" \| "bounce" \| "fade"`             | `"circle"`                | Variante visual del spinner.                                           |
+| `size`         | `"xs" \| "sm" \| "md" \| "lg" \| "xl"`                                                          | `"md"`                    | Tamaño predefinido.                                                    |
+| `color`        | `"primary" \| "secondary" \| "success" \| "warning" \| "danger" \| "info" \| "light" \| "dark"` | `"primary"`               | Color principal del spinner.                                           |
+| `speed`        | `"slow" \| "normal" \| "fast"`                                                                  | `"normal"`                | Velocidad de la animación.                                             |
+| `text`         | `string`                                                                                        | `undefined`               | Texto que se muestra bajo (o al lado de) la animación.                 |
+| `overlay`      | `boolean`                                                                                       | `false`                   | Muestra el spinner como overlay a pantalla completa.                   |
+| `overlayColor` | `string`                                                                                        | `'rgba(255,255,255,0.8)'` | Color de fondo del overlay.                                            |
+| `customSize`   | `string`                                                                                        | `undefined`               | Sobrescribe `--spinner-size` con cualquier unidad (`px`, `rem`, etc.). |
+| `customColor`  | `string`                                                                                        | `undefined`               | Sobrescribe `--spinner-color` con cualquier color CSS.                 |
+| `customSpeed`  | `string`                                                                                        | `undefined`               | Sobrescribe `--spinner-speed` (ej. `750ms`).                           |
+| `centered`     | `boolean`                                                                                       | `false`                   | Centra el spinner vertical y horizontalmente dentro de su contenedor.  |
+| `inline`       | `boolean`                                                                                       | `false`                   | Muestra el spinner inline con el texto o contenido adyacente.          |
+| `visible`      | `boolean`                                                                                       | `true`                    | Controla la visibilidad sin destruir el componente.                    |
+| `ariaLabel`    | `string`                                                                                        | `'Cargando...'`           | Etiqueta de accesibilidad.                                             |
+| `ariaLive`     | `"polite" \| "assertive" \| "off"`                                                              | `"polite"`                | Estrategia ARIA de anuncio de actualizaciones.                         |
+| `role`         | `string`                                                                                        | `'status'`                | Rol ARIA del contenedor.                                               |
 
 ## Variantes
 
@@ -69,8 +69,9 @@ El componente `OpeniisSpinnerComponent` es un indicador de carga altamente confi
 
 ```html
 <button [disabled]="saving">
-  Guardando datos
-  <openiis-spinner *ngIf="saving" inline="true" size="sm" color="light"></openiis-spinner>
+  Guardando datos @if(saving){
+  <openiis-spinner inline="true" size="sm" color="light"></openiis-spinner>
+  }
 </button>
 ```
 
@@ -91,5 +92,3 @@ El componente `OpeniisSpinnerComponent` es un indicador de carga altamente confi
 - Para evitar reflujo de layout, utilice la prop `visible` en lugar de `*ngIf` cuando solo quiera mostrar/ocultar la animación.
 - Al usar overlay, se agrega un fondo semitransparente que puede personalizarse con `overlayColor`.
 - El spinner es completamente independiente: no requiere dependencias externas más allá de `@angular/common`.
-
-¡Feliz carga! 🚀
