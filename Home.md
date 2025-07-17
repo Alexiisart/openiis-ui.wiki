@@ -31,68 +31,68 @@
 #### 🚨 Alertas y Notificaciones
 
 - [**Alert Modal**](https://github.com/Alexiisart/openiis-ui/wiki/Alert-Modal) - Modales de alerta y confirmación
-- [**Toast**](./components/toast.md) - Notificaciones temporales
-- [**Confirm Modal**](./components/confirm-modal.md) - Diálogos de confirmación
-- [**Notifications**](./components/notifications.md) - Notificaciones
+- [**Toast**](https://github.com/Alexiisart/openiis-ui/wiki/Toast) - Notificaciones temporales
+- [**Confirm Modal**](https://github.com/Alexiisart/openiis-ui/wiki/Confirm-Modal) - Diálogos de confirmación
+- [**Notifications**](https://github.com/Alexiisart/openiis-ui/wiki/Notifications) - Notificaciones
 
 #### 🔘 Botones y Controles
 
-- [**Button**](./components/button.md) - Botones con múltiples variantes y estados
-- [**Button Group**](./components/button-group.md) - Agrupación de botones
-- [**FAB**](./components/fab.md) - Floating Action Button
-- [**Switch**](./components/switch.md) - Interruptores toggle
-- [**Radios**](./components/radios.md) - Botones de radio
-- [**Checkboxes**](./components/checkboxes.md) - Casillas de verificación
+- [**Button**](https://github.com/Alexiisart/openiis-ui/wiki/Button) - Botones con múltiples variantes y estados
+- [**Button Group**](https://github.com/Alexiisart/openiis-ui/wiki/Button-Group) - Agrupación de botones
+- [**FAB**](https://github.com/Alexiisart/openiis-ui/wiki/FAB) - Floating Action Button
+- [**Switch**](https://github.com/Alexiisart/openiis-ui/wiki/Switch) - Interruptores toggle
+- [**Radios**](https://github.com/Alexiisart/openiis-ui/wiki/Radios) - Botones de radio
+- [**Checkboxes**](https://github.com/Alexiisart/openiis-ui/wiki/Checkboxes) - Casillas de verificación
 
 #### 📝 Formularios y Inputs
 
-- [**Input**](./components/input.md) - Campos de texto con validación avanzada
-- [**Date Input**](./components/date-input.md) - Selector de fechas
-- [**Search Input**](./components/search-input.md) - Campo de búsqueda optimizado
-- [**Checkbox**](./components/checkbox.md) - Casillas de verificación
-- [**Radio Button**](./components/radio-button.md) - Botones de radio
+- [**Input**](https://github.com/Alexiisart/openiis-ui/wiki/Input) - Campos de texto con validación avanzada
+- [**Date Input**](https://github.com/Alexiisart/openiis-ui/wiki/Date-Input) - Selector de fechas
+- [**Search Input**](https://github.com/Alexiisart/openiis-ui/wiki/Search-Input) - Campo de búsqueda optimizado
+- [**Checkbox**](https://github.com/Alexiisart/openiis-ui/wiki/Checkbox) - Casillas de verificación
+- [**Radio Button**](https://github.com/Alexiisart/openiis-ui/wiki/Radio-Button) - Botones de radio
 
 #### 📋 Selección y Navegación
 
-- [**Dropdown**](./components/dropdown.md) - Menús desplegables avanzados
-- [**Tabs**](./components/tabs.md) - Pestañas de navegación
-- [**Breadcrumb**](./components/breadcrumb.md) - Migas de pan
-- [**Sidebar**](./components/sidebar.md) - Barra lateral de navegación
+- [**Dropdown**](https://github.com/Alexiisart/openiis-ui/wiki/Dropdown) - Menús desplegables avanzados
+- [**Tabs**](https://github.com/Alexiisart/openiis-ui/wiki/Tabs) - Pestañas de navegación
+- [**Breadcrumb**](https://github.com/Alexiisart/openiis-ui/wiki/Breadcrumb) - Migas de pan
+- [**Sidebar**](https://github.com/Alexiisart/openiis-ui/wiki/Sidebar) - Barra lateral de navegación
 
 #### 📊 Visualización de Datos
 
-- [**Table**](./components/table.md) - Tablas avanzadas con filtros, ordenamiento y paginación
-- [**Card**](./components/card.md) - Tarjetas de contenido
-- [**Progress Bar**](./components/progress-bar.md) - Barras de progreso
-- [**Badge**](./components/badge.md) - Etiquetas y contadores
+- [**Table**](https://github.com/Alexiisart/openiis-ui/wiki/Table) - Tablas avanzadas con filtros, ordenamiento y paginación
+- [**Card**](https://github.com/Alexiisart/openiis-ui/wiki/Card) - Tarjetas de contenido
+- [**Progress Bar**](https://github.com/Alexiisart/openiis-ui/wiki/Progress-Bar) - Barras de progreso
+- [**Badge**](https://github.com/Alexiisart/openiis-ui/wiki/Badge) - Etiquetas y contadores
 
 #### 👤 Elementos de Usuario
 
-- [**Avatar**](./components/avatar.md) - Avatares de usuario
-- [**Tooltip**](./components/tooltip.md) - Información contextual
+- [**Avatar**](https://github.com/Alexiisart/openiis-ui/wiki/Avatar) - Avatares de usuario
+- [**Tooltip**](https://github.com/Alexiisart/openiis-ui/wiki/Tooltip) - Información contextual
 
 #### 🔄 Estados y Retroalimentación
 
-- [**Spinner**](./components/spinner.md) - Indicadores de carga
-- [**Empty State**](./components/empty-state.md) - Estados vacíos
-- [**States**](./components/states.md) - Estados
+- [**Spinner**](https://github.com/Alexiisart/openiis-ui/wiki/Spinner) - Indicadores de carga
+- [**Empty State**](https://github.com/Alexiisart/openiis-ui/wiki/Empty-State) - Estados vacíos
+- [**States**](https://github.com/Alexiisart/openiis-ui/wiki/States) - Estados
 
 #### 🖼️ Multimedia y Archivos
 
-- [**Uploader**](./components/uploader.md) - Carga de archivos drag & drop
+- [**Uploader**](https://github.com/Alexiisart/openiis-ui/wiki/Uploader) - Carga de archivos drag & drop
 
 #### 🔧 Modales y Overlay
 
-- [**Modal**](./components/modal.md) - Modales reutilizables
-- [**Tooltips**](./components/tooltips.md) - Información contextual
+- [**Modal**](https://github.com/Alexiisart/openiis-ui/wiki/Modal) - Modales reutilizables
+- [**Tooltips**](https://github.com/Alexiisart/openiis-ui/wiki/Tooltips) - Información contextual
 
 ### ⚙️ Servicios y Utilidades
 
-- [**Theme Service**](./services/theme-service.md) - Gestión de temas claro/oscuro
-- [**Mode Service**](./services/mode-service.md) - Gestión de modos de aplicación
-- [**Scroll Service**](./services/scroll-service.md) - Utilidades de scroll
-- [**SVG Icon Service**](./services/svg-icon-service.md) - Gestión de iconos SVG
-- [**Upload Service**](./services/upload-service.md) - Manejo de archivos
+- [**Theme Service**](https://github.com/Alexiisart/openiis-ui/wiki/Theme-Service) - Gestión de temas claro/oscuro
+- [**Mode Service**](https://github.com/Alexiisart/openiis-ui/wiki/Mode-Service) - Gestión de modos de aplicación
+- [**Scroll Service**](https://github.com/Alexiisart/openiis-ui/wiki/Scroll-Service) - Utilidades de scroll
+- [**SVG Icon Service**](https://github.com/Alexiisart/openiis-ui/wiki/SVG-Icon-Service) - Gestión de iconos SVG
+- [**Upload Service**](https://github.com/Alexiisart/openiis-ui/wiki/Upload-Service) - Manejo de archivos
 
 ---
 
