@@ -33,6 +33,7 @@
 - [**Alert Modal**](https://github.com/Alexiisart/openiis-ui/wiki/Alert-Modal) - Modales de alerta y confirmación
 - [**Toast**](https://github.com/Alexiisart/openiis-ui/wiki/Toast) - Notificaciones temporales
 - [**Confirm Modal**](https://github.com/Alexiisart/openiis-ui/wiki/Confirm-Modal) - Diálogos de confirmación
+- [**Modal**](https://github.com/Alexiisart/openiis-ui/wiki/Modal) - Modales reutilizables
 
 #### 🔘 Botones y Controles
 
@@ -58,9 +59,7 @@
 
 #### 📊 Visualización de Datos
 
-- [**Table**](https://github.com/Alexiisart/openiis-ui/wiki/Table) - Tablas avanzadas con filtros, ordenamiento y paginación
 - [**Card**](https://github.com/Alexiisart/openiis-ui/wiki/Card) - Tarjetas de contenido
-- [**Progress Bar**](https://github.com/Alexiisart/openiis-ui/wiki/Progress-Bar) - Barras de progreso
 - [**Badge**](https://github.com/Alexiisart/openiis-ui/wiki/Badge) - Etiquetas y contadores
 
 #### 👤 Elementos de Usuario
@@ -71,17 +70,11 @@
 #### 🔄 Estados y Retroalimentación
 
 - [**Spinner**](https://github.com/Alexiisart/openiis-ui/wiki/Spinner) - Indicadores de carga
-- [**Empty State**](https://github.com/Alexiisart/openiis-ui/wiki/Empty-State) - Estados vacíos
 - [**States**](https://github.com/Alexiisart/openiis-ui/wiki/States) - Estados
 
 #### 🖼️ Multimedia y Archivos
 
 - [**Uploader**](https://github.com/Alexiisart/openiis-ui/wiki/Uploader) - Carga de archivos drag & drop
-
-#### 🔧 Modales y Overlay
-
-- [**Modal**](https://github.com/Alexiisart/openiis-ui/wiki/Modal) - Modales reutilizables
-- [**Tooltips**](https://github.com/Alexiisart/openiis-ui/wiki/Tooltips) - Información contextual
 
 ### ⚙️ Servicios y Utilidades
 
