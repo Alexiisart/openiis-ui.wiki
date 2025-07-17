@@ -1,4 +1,4 @@
-# SearchInput Component
+# Search Input Component
 
 ## Descripción
 
