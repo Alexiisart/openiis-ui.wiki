@@ -254,7 +254,7 @@ export class MyComponent {
     }
   }
 
-  getEmptyStateButtonType(): ButtonVariant {
+  getEmptyStateButtonType(): any {
     switch (this.emptyStateType) {
       case "search":
         return "secondary";
