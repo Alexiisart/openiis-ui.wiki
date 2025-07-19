@@ -92,24 +92,6 @@ import { OpeniisAvatarComponent } from 'openiis-ui';
 | `busy`    | Usuario ocupado      | Usuarios ocupados      |
 | `none`    | Sin estado (default) | Sin indicador          |
 
-## 🏗️ Interfaces
-
-```typescript
-interface AvatarGroup {
-  src?: string;
-  alt?: string;
-  name?: string;
-  initials?: string;
-  color?: AvatarColor;
-  status?: AvatarStatus;
-}
-
-type AvatarVariant = "circular" | "rounded" | "square";
-type AvatarSize = "xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl";
-type AvatarColor = "primary" | "secondary" | "success" | "warning" | "danger" | "info" | "neutral";
-type AvatarStatus = "online" | "offline" | "away" | "busy" | "none";
-```
-
 ## 💡 Ejemplos Prácticos
 
 ### 1. Avatar Básico con Imagen
@@ -283,6 +265,26 @@ export class MyComponent {
   // Avatar con tamaño personalizado
 }
 ```
+
+
+## 🏗️ Interfaces
+
+```typescript
+interface AvatarGroup {
+  src?: string;
+  alt?: string;
+  name?: string;
+  initials?: string;
+  color?: AvatarColor;
+  status?: AvatarStatus;
+}
+
+type AvatarVariant = "circular" | "rounded" | "square";
+type AvatarSize = "xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl";
+type AvatarColor = "primary" | "secondary" | "success" | "warning" | "danger" | "info" | "neutral";
+type AvatarStatus = "online" | "offline" | "away" | "busy" | "none";
+```
+
 
 ## ⚡ Comportamiento
 
