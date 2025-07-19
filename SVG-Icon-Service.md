@@ -1,4 +1,4 @@
-# SvgIconService
+# Svg Icon Service
 
 Servicio para cargar y personalizar iconos SVG con estilos dinámicos.
 
