@@ -83,7 +83,7 @@ Dropdown avanzado con búsqueda en tiempo real, navegación por teclado y descri
 ```typescript
 export class MyComponent {
   selectedCountry = "";
-  countryOptions: DropdownOption[] = [
+  countryOptions: any[] = [
     { value: "mx", label: "México" },
     { value: "es", label: "España" },
     { value: "ar", label: "Argentina" },
@@ -106,7 +106,7 @@ export class MyComponent {
 ```typescript
 export class MyComponent {
   selectedUser = "";
-  userOptions: SearchableDropdownOption[] = [
+  userOptions: any[] = [
     { value: "1", label: "Juan Pérez", description: "Desarrollador Frontend" },
     { value: "2", label: "María García", description: "Diseñadora UX" },
     { value: "3", label: "Carlos López", description: "Product Manager" },
@@ -139,17 +139,17 @@ export class MyComponent {
   mediumValue = "";
   largeValue = "";
 
-  smallOptions: DropdownOption[] = [
+  smallOptions: any[] = [
     { value: "1", label: "Opción 1" },
     { value: "2", label: "Opción 2" },
   ];
 
-  mediumOptions: DropdownOption[] = [
+  mediumOptions: any[] = [
     { value: "a", label: "Opción A" },
     { value: "b", label: "Opción B" },
   ];
 
-  largeOptions: DropdownOption[] = [
+  largeOptions: any[] = [
     { value: "x", label: "Opción X" },
     { value: "y", label: "Opción Y" },
   ];
@@ -177,7 +177,7 @@ export class MyComponent {
 ```typescript
 export class MyComponent {
   tooltipValue = "";
-  tooltipOptions: DropdownOption[] = [
+  tooltipOptions: any[] = [
     { value: "es", label: "Español" },
     { value: "en", label: "English" },
     { value: "fr", label: "Français" },
@@ -199,7 +199,7 @@ export class MyComponent {
 export class MyComponent {
   statusValue = "";
   isLoading = false;
-  statusOptions: DropdownOption[] = [
+  statusOptions: any[] = [
     { value: "active", label: "Activo" },
     { value: "inactive", label: "Inactivo" },
     { value: "pending", label: "Pendiente" },
@@ -220,7 +220,7 @@ export class MyComponent {
 ```typescript
 export class MyComponent {
   selectedProduct = "";
-  productOptions: SearchableDropdownOption[] = [
+  productOptions: any[] = [
     { value: "1", label: "iPhone 15", description: "Apple - $999" },
     { value: "2", label: "Samsung Galaxy", description: "Samsung - $899" },
     { value: "3", label: "Google Pixel", description: "Google - $699" },
@@ -245,7 +245,7 @@ export class MyComponent {
 ```typescript
 export class MyComponent {
   keyboardValue = "";
-  keyboardOptions: SearchableDropdownOption[] = [
+  keyboardOptions: any[] = [
     { value: "1", label: "Primera opción" },
     { value: "2", label: "Segunda opción" },
     { value: "3", label: "Tercera opción" },
@@ -266,7 +266,7 @@ export class MyComponent {
 ```typescript
 export class MyComponent {
   filterValue = "";
-  filterOptions: SearchableDropdownOption[] = [
+  filterOptions: any[] = [
     { value: "all", label: "Todas las categorías" },
     { value: "electronics", label: "Electrónicos", description: "Teléfonos, laptops, etc." },
     { value: "clothing", label: "Ropa", description: "Camisetas, pantalones, etc." },
@@ -294,7 +294,7 @@ export class MyComponent {
 export class MyComponent {
   validationValue = "";
   isValid = true;
-  validationOptions: SearchableDropdownOption[] = [
+  validationOptions: any[] = [
     { value: "valid1", label: "Opción válida 1" },
     { value: "valid2", label: "Opción válida 2" },
     { value: "invalid", label: "Opción inválida" },
