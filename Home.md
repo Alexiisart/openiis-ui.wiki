@@ -1,4 +1,4 @@
-# 📚 Openiis UI Library - Documentación Completa
+# 📚 Openiis UI Library
 
 [![Angular](https://img.shields.io/badge/Angular-19.2-DD0031?style=flat-square&logo=angular)](https://angular.io/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
