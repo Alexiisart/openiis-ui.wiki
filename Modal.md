@@ -27,16 +27,6 @@ import { OpeniisModalComponent, OpeniisButtonComponent } from 'openiis-ui';
 | `confirmed` | `string` | Emitido al confirmar con el valor |
 | `closed`    | `void`   | Emitido al cerrar el modal        |
 
-## 🎨 Tipos de Botones
-
-| Tipo        | Color   | Uso               |
-| ----------- | ------- | ----------------- |
-| `primary`   | Azul    | Acción principal  |
-| `secondary` | Gris    | Acción secundaria |
-| `success`   | Verde   | Confirmación      |
-| `danger`    | Rojo    | Eliminación       |
-| `warning`   | Naranja | Advertencia       |
-
 ## 💡 Ejemplos Prácticos
 
 ### 1. Modal Básico
