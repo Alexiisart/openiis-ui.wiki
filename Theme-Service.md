@@ -127,7 +127,7 @@ interface CustomThemeConfig {
 ```typescript
 import { Component, OnInit, OnDestroy } from "@angular/core";
 import { Subscription } from "rxjs";
-import { OpeniisThemeService, OpeniisTheme, CustomThemeConfig } from "../services/theme.service";
+import { OpeniisThemeService, OpeniisTheme, CustomThemeConfig } from "openiis-ui";
 
 @Component({
   selector: "app-advanced-theme-selector",
