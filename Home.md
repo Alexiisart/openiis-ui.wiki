@@ -58,9 +58,10 @@ Estas variables permitirán que el sistema genere automáticamente una paleta co
 #### 🚨 Alertas y Notificaciones
 
 - [**Alert Modal**](https://github.com/Alexiisart/openiis-ui/wiki/Alert-Modal) - Modales de alerta y confirmación
-- [**Toast**](https://github.com/Alexiisart/openiis-ui/wiki/Toast) - Notificaciones temporales
 - [**Confirm Modal**](https://github.com/Alexiisart/openiis-ui/wiki/Confirm-Modal) - Diálogos de confirmación
 - [**Modal**](https://github.com/Alexiisart/openiis-ui/wiki/Modal) - Modales reutilizables
+- [**Toast**](https://github.com/Alexiisart/openiis-ui/wiki/Toast) - Notificaciones temporales
+
 
 #### 🔘 Botones y Controles
 
