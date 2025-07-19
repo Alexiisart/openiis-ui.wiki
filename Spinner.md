@@ -398,6 +398,7 @@ customSpeed = "0.3s";
 | Color no cambia           | Verifica que `color` esté configurado                 |
 | Tamaño incorrecto         | Verifica que `size` esté configurado                  |
 | Overlay no funciona       | Verifica que `overlay` esté en `true`                 |
+| Se ven distorcionados     | Verifica que `box-sizing: border-box` este            |
 | Texto no aparece          | Verifica que `text` esté configurado                  |
 | Responsive no funciona    | Verifica que el CSS responsive esté cargado           |
 | Accesibilidad no funciona | Verifica que `ariaLabel` esté configurado             |
