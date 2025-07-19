@@ -1,67 +1,65 @@
 # Alert Modal
 
-Modal de alerta para mostrar mensajes informativos con diferentes tipos de alerta.
+Modal de alerta para mostrar mensajes importantes con diferentes tipos de alerta.
 
 ## 📦 Instalación
 
 ```typescript
-import { OpeniisAlertModalComponent } from 'openiis-ui';
+import { OpeniisAlertModalComponent, OpeniisButtonComponent } from 'openiis-ui';
 
 @Component({
-  imports: [OpeniisAlertModalComponent],
+  imports: [OpeniisAlertModalComponent, OpeniisButtonComponent],
 })
 ```
 
 ## ⚙️ Properties
 
-| Property    | Tipo                | Default | Descripción                |
-| ----------- | ------------------- | ------- | -------------------------- |
-| `isVisible` | `boolean`           | `false` | Controla la visibilidad    |
-| `data`      | `AlertData \| null` | `null`  | Configuración de la alerta |
+| Property    | Tipo                | Default | Descripción             |
+| ----------- | ------------------- | ------- | ----------------------- |
+| `isVisible` | `boolean`           | `false` | Controla la visibilidad |
+| `data`      | `AlertData \| null` | `null`  | Configuración del modal |
 
 ## 📡 Events
 
-| Event    | Tipo   | Descripción       |
-| -------- | ------ | ----------------- |
-| `closed` | `void` | Emitido al cerrar |
+| Event    | Tipo   | Descripción                |
+| -------- | ------ | -------------------------- |
+| `closed` | `void` | Emitido al cerrar el modal |
 
 ## 🎨 Tipos de Alerta
 
-| Tipo      | Título      | Color   | Uso                  |
-| --------- | ----------- | ------- | -------------------- |
-| `success` | Éxito       | Verde   | Operaciones exitosas |
-| `warning` | Advertencia | Naranja | Avisos importantes   |
-| `danger`  | Error       | Rojo    | Errores y fallos     |
-| `info`    | Información | Azul    | Información general  |
+| Tipo      | Color   | Icono | Uso               |
+| --------- | ------- | ----- | ----------------- |
+| `success` | Verde   | ✓     | Operación exitosa |
+| `error`   | Rojo    | ✗     | Error o problema  |
+| `warning` | Naranja | ⚠    | Advertencia       |
+| `info`    | Azul    | ℹ    | Información       |
 
 ## 💡 Ejemplos Prácticos
 
 ### 1. Alerta de Éxito
 
 ```html
-<openiis-alert-modal [isVisible]="showAlert" [data]="alertData" (closed)="onAlertClosed()"> </openiis-alert-modal>
+<openiis-alert-modal [isVisible]="showSuccess" [data]="successData" (closed)="onAlertClosed()"> </openiis-alert-modal>
 
-<button (click)="action()">Save Data</button>
+<openiis-button text="Show Success" type="success" (clickEvent)="showSuccessAlert()"> </openiis-button>
 ```
 
 ```typescript
 export class MyComponent {
-  showAlert = false;
+  showSuccess = false;
 
-  alertData: any = {
-    message: "Datos guardados correctamente",
-    buttonText: "Entendido",
+  successData: any = {
     type: "success",
+    title: "Operación exitosa",
+    message: "Los datos se han guardado correctamente.",
   };
 
-  action() {
-    this.showAlert = true;
-    console.log(this.alertData);
+  showSuccessAlert() {
+    this.showSuccess = true;
   }
 
   onAlertClosed() {
-    this.showAlert = false;
-    console.log("Alert closed");
+    this.showSuccess = false;
   }
 }
 ```
@@ -69,62 +67,88 @@ export class MyComponent {
 ### 2. Alerta de Error
 
 ```html
-<openiis-alert-modal [isVisible]="showErrorAlert" [data]="errorData" (closed)="onErrorClosed()"> </openiis-alert-modal>
+<openiis-alert-modal [isVisible]="showError" [data]="errorData" (closed)="onErrorClosed()"> </openiis-alert-modal>
 
-<button (click)="handleError()">Test Error</button>
+<openiis-button text="Show Error" type="danger" (clickEvent)="showErrorAlert()"> </openiis-button>
 ```
 
 ```typescript
 export class MyComponent {
-  showErrorAlert = false;
+  showError = false;
 
   errorData: any = {
-    message: "Error de conexión. Verifica tu internet.",
-    buttonText: "Reintentar",
-    type: "danger",
+    type: "error",
+    title: "Error de conexión",
+    message: "No se pudo conectar con el servidor.",
   };
 
-  handleError() {
-    this.showErrorAlert = true;
+  showErrorAlert() {
+    this.showError = true;
   }
 
   onErrorClosed() {
-    this.showErrorAlert = false;
+    this.showError = false;
   }
 }
 ```
 
-### 3. Alerta de Validación
+### 3. Alerta de Advertencia
 
 ```html
-<openiis-alert-modal [isVisible]="showValidationAlert" [data]="validationData" (closed)="onValidationClosed()"> </openiis-alert-modal>
+<openiis-alert-modal [isVisible]="showWarning" [data]="warningData" (closed)="onWarningClosed()"> </openiis-alert-modal>
 
-<button (click)="validateForm()">Validate Form</button>
+<openiis-button text="Show Warning" type="warning" (clickEvent)="showWarningAlert()"> </openiis-button>
 ```
 
 ```typescript
 export class MyComponent {
-  showValidationAlert = false;
+  showWarning = false;
 
-  validationData: any = {
-    message: "Completa todos los campos requeridos",
-    buttonText: "Entendido",
+  warningData: any = {
     type: "warning",
+    title: "Atención",
+    message: "Esta acción no se puede deshacer.",
   };
 
-  validateForm() {
-    if (!this.form.valid) {
-      this.showValidationAlert = true;
-    }
+  showWarningAlert() {
+    this.showWarning = true;
   }
 
-  onValidationClosed() {
-    this.showValidationAlert = false;
+  onWarningClosed() {
+    this.showWarning = false;
   }
 }
 ```
 
-### 4. Servicio de Alertas
+### 4. Alerta de Información
+
+```html
+<openiis-alert-modal [isVisible]="showInfo" [data]="infoData" (closed)="onInfoClosed()"> </openiis-alert-modal>
+
+<openiis-button text="Show Info" type="primary" (clickEvent)="showInfoAlert()"> </openiis-button>
+```
+
+```typescript
+export class MyComponent {
+  showInfo = false;
+
+  infoData: any = {
+    type: "info",
+    title: "Información",
+    message: "Nueva actualización disponible.",
+  };
+
+  showInfoAlert() {
+    this.showInfo = true;
+  }
+
+  onInfoClosed() {
+    this.showInfo = false;
+  }
+}
+```
+
+### 5. Servicio de Alertas
 
 ```typescript
 // alert.service.ts
@@ -133,20 +157,36 @@ export class AlertService {
   private alertSubject = new BehaviorSubject(null);
   public alert$ = this.alertSubject.asObservable();
 
-  showSuccess(message, buttonText = "Entendido") {
-    this.alertSubject.next({ message, buttonText, type: "success" });
+  showSuccess(message, title = "Éxito") {
+    this.alertSubject.next({
+      type: "success",
+      title,
+      message,
+    });
   }
 
-  showError(message, buttonText = "Reintentar") {
-    this.alertSubject.next({ message, buttonText, type: "danger" });
+  showError(message, title = "Error") {
+    this.alertSubject.next({
+      type: "error",
+      title,
+      message,
+    });
   }
 
-  showWarning(message, buttonText = "Entendido") {
-    this.alertSubject.next({ message, buttonText, type: "warning" });
+  showWarning(message, title = "Advertencia") {
+    this.alertSubject.next({
+      type: "warning",
+      title,
+      message,
+    });
   }
 
-  showInfo(message, buttonText = "Entendido") {
-    this.alertSubject.next({ message, buttonText, type: "info" });
+  showInfo(message, title = "Información") {
+    this.alertSubject.next({
+      type: "info",
+      title,
+      message,
+    });
   }
 
   close() {
@@ -157,6 +197,14 @@ export class AlertService {
 
 ```html
 <openiis-alert-modal [isVisible]="showAlert" [data]="alertData" (closed)="onAlertClosed()"> </openiis-alert-modal>
+
+<openiis-button text="Success Alert" type="success" (clickEvent)="showSuccess()"> </openiis-button>
+
+<openiis-button text="Error Alert" type="danger" (clickEvent)="showError()"> </openiis-button>
+
+<openiis-button text="Warning Alert" type="warning" (clickEvent)="showWarning()"> </openiis-button>
+
+<openiis-button text="Info Alert" type="primary" (clickEvent)="showInfo()"> </openiis-button>
 ```
 
 ```typescript
@@ -173,11 +221,20 @@ export class MyComponent {
     });
   }
 
-  saveData() {
-    this.dataService.save().subscribe({
-      next: () => this.alertService.showSuccess("Guardado exitoso"),
-      error: () => this.alertService.showError("Error al guardar"),
-    });
+  showSuccess() {
+    this.alertService.showSuccess("Operación completada con éxito");
+  }
+
+  showError() {
+    this.alertService.showError("Ha ocurrido un error");
+  }
+
+  showWarning() {
+    this.alertService.showWarning("Esta acción es irreversible");
+  }
+
+  showInfo() {
+    this.alertService.showInfo("Nueva funcionalidad disponible");
   }
 
   onAlertClosed() {
@@ -191,37 +248,37 @@ export class MyComponent {
 
 ```typescript
 interface AlertData {
+  type: "success" | "error" | "warning" | "info"; // Tipo de alerta
+  title: string; // Título del modal
   message: string; // Mensaje de la alerta
-  buttonText: string; // Texto del botón
-  type: "success" | "warning" | "danger" | "info"; // Tipo
 }
 ```
 
 ## ⚡ Comportamiento
 
-- **Cierre manual**: Clic overlay, botón X, botón Aceptar, Escape
-- **Títulos automáticos**: Se generan según el tipo de alerta
-- **Estilos diferenciados**: Cada tipo tiene su color y estilo
+- **Cierre automático**: Clic en botón X o overlay
+- **Tipos visuales**: Diferentes colores e iconos según tipo
+- **Responsive**: Se adapta a diferentes tamaños de pantalla
+- **Accesible**: Navegación por teclado incluida
 
 ## ✅ Características
 
-- ✅ 4 tipos de alerta (success, warning, danger, info)
-- ✅ Cierre manual (overlay, botón X, botón Aceptar, escape)
-- ✅ Títulos automáticos por tipo
-- ✅ Estilos diferenciados por tipo
+- ✅ 4 tipos de alerta (success, error, warning, info)
+- ✅ Iconos y colores automáticos
+- ✅ Cierre por overlay y botón X
 - ✅ Completamente responsive
 - ✅ Integración con temas Openiis UI
-- ✅ Soporte modo oscuro
 - ✅ Accesibilidad incluida
+- ✅ Servicio opcional para gestión centralizada
 
 ## 🚨 Solución de Problemas
 
-| Problema              | Solución                                             |
-| --------------------- | ---------------------------------------------------- |
-| Modal no se muestra   | Verifica `isVisible = true` y `data` no null         |
-| Estilos no se aplican | Asegúrate de que el tema Openiis UI esté configurado |
-| Botón no responde     | Verifica que `buttonText` esté definido en `data`    |
-| Título no aparece     | El título se genera automáticamente según el tipo    |
+| Problema              | Solución                                                            |
+| --------------------- | ------------------------------------------------------------------- |
+| Modal no se muestra   | Verifica `isVisible = true` y `data` no null                        |
+| Tipo no se aplica     | Verifica que `type` esté en ['success', 'error', 'warning', 'info'] |
+| Estilos no se aplican | Asegúrate de que el tema Openiis UI esté configurado                |
+| Iconos no aparecen    | Verifica que el tipo esté correctamente definido                    |
 
 ## 🐞 Reportar Problemas
 
