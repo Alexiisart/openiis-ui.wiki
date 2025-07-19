@@ -81,14 +81,6 @@ Este componente no emite eventos directamente, pero se integra con otros compone
 | `normal`  | Normal (1s) - default | Uso general  |
 | `fast`    | Rápida (0.5s)         | Carga rápida |
 
-## 🏗️ Interfaces
-
-```typescript
-type SpinnerVariant = "circle" | "dots" | "bars" | "pulse" | "wave" | "ring" | "bounce" | "fade";
-type SpinnerSize = "xs" | "sm" | "md" | "lg" | "xl";
-type SpinnerColor = "primary" | "secondary" | "success" | "warning" | "danger" | "info" | "light" | "dark";
-type SpinnerSpeed = "slow" | "normal" | "fast";
-```
 
 ## 💡 Ejemplos Prácticos
 
@@ -300,6 +292,14 @@ export class MyComponent {
 </table>
 ```
 
+## 🏗️ Interfaces
+
+```typescript
+type SpinnerVariant = "circle" | "dots" | "bars" | "pulse" | "wave" | "ring" | "bounce" | "fade";
+type SpinnerSize = "xs" | "sm" | "md" | "lg" | "xl";
+type SpinnerColor = "primary" | "secondary" | "success" | "warning" | "danger" | "info" | "light" | "dark";
+type SpinnerSpeed = "slow" | "normal" | "fast";
+```
 ## ⚡ Comportamiento
 
 ### Estados
