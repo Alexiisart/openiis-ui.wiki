@@ -16,7 +16,7 @@ El `ScrollService` es un servicio Angular reutilizable que proporciona funcional
 ## Importación
 
 ```typescript
-import { ScrollService } from "../services/scroll.service";
+import { ScrollService } from "openiis-ui";
 ```
 
 ## Uso Básico
@@ -25,7 +25,7 @@ import { ScrollService } from "../services/scroll.service";
 
 ```typescript
 import { Component } from "@angular/core";
-import { ScrollService } from "../services/scroll.service";
+import { ScrollService } from "openiis-ui";
 
 @Component({
   selector: "mi-modal",
