@@ -104,15 +104,17 @@ Estas variables permitirán que el sistema genere automáticamente una paleta co
 
 - [**Uploader**](https://github.com/Alexiisart/openiis-ui/wiki/Uploader) - Carga de archivos drag & drop
 
-#### ⚙️ Servicios 
+#### 🔁 Directivas
+- [**SVG Icon Directive**](https://github.com/Alexiisart/openiis-ui/wiki/SVG-Icon-Service) - Gestión de iconos SVG
 
-- [**Theme Service**](https://github.com/Alexiisart/openiis-ui/wiki/Theme-Service) - Gestión de temas del ui
+#### ⚙️ Servicios 
 - [**Dark Mode Service**](https://github.com/Alexiisart/openiis-ui/wiki/Mode-Service) - Gestión de tema claro/oscuro
+
+#### 💻 Sistema
+- [**Theme Service**](https://github.com/Alexiisart/openiis-ui/wiki/Theme-Service) - Gestión de temas del ui
 - [**Scroll Service**](https://github.com/Alexiisart/openiis-ui/wiki/Scroll-Service) - Utilidades de scroll
 - [**Upload Service**](https://github.com/Alexiisart/openiis-ui/wiki/Upload-Service) - Manejo de archivos
 
-#### 🔁 Directivas
-- [**SVG Icon Directive**](https://github.com/Alexiisart/openiis-ui/wiki/SVG-Icon-Service) - Gestión de iconos SVG
 
 ---
 ## 🎯 Uso Básico
