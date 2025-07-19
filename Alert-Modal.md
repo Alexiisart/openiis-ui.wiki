@@ -1,3 +1,4 @@
+
 # Alert Modal
 
 Modal de alerta para mostrar mensajes informativos con diferentes tipos de alerta.
@@ -5,7 +6,7 @@ Modal de alerta para mostrar mensajes informativos con diferentes tipos de alert
 ## 📦 Instalación
 
 ```typescript
-import { OpeniisAlertModalComponent} from 'openiis-ui';
+import { OpeniisAlertModalComponent } from 'openiis-ui';
 
 @Component({
   imports: [OpeniisAlertModalComponent],
@@ -42,7 +43,7 @@ import { OpeniisAlertModalComponent} from 'openiis-ui';
 export class MyComponent {
   showAlert = false;
 
-  alertData: AlertData = {
+  alertData = {
     message: "Datos guardados correctamente",
     buttonText: "Entendido",
     type: "success",
@@ -70,7 +71,7 @@ export class MyComponent {
 export class MyComponent {
   showAlert = false;
 
-  alertData: AlertData = {
+  alertData = {
     message: "Error de conexión. Verifica tu internet.",
     buttonText: "Reintentar",
     type: "danger",
@@ -88,22 +89,22 @@ export class MyComponent {
 // alert.service.ts
 @Injectable({ providedIn: "root" })
 export class AlertService {
-  private alertSubject = new BehaviorSubject<AlertData | null>(null);
+  private alertSubject = new BehaviorSubject(null);
   public alert$ = this.alertSubject.asObservable();
 
-  showSuccess(message: string, buttonText = "Entendido") {
+  showSuccess(message, buttonText = "Entendido") {
     this.alertSubject.next({ message, buttonText, type: "success" });
   }
 
-  showError(message: string, buttonText = "Reintentar") {
+  showError(message, buttonText = "Reintentar") {
     this.alertSubject.next({ message, buttonText, type: "danger" });
   }
 
-  showWarning(message: string, buttonText = "Entendido") {
+  showWarning(message, buttonText = "Entendido") {
     this.alertSubject.next({ message, buttonText, type: "warning" });
   }
 
-  showInfo(message: string, buttonText = "Entendido") {
+  showInfo(message, buttonText = "Entendido") {
     this.alertSubject.next({ message, buttonText, type: "info" });
   }
 
@@ -116,7 +117,7 @@ export class AlertService {
 ```typescript
 // Componente usando servicio
 export class MyComponent {
-  alertData: AlertData | null = null;
+  alertData = null;
   showAlert = false;
 
   constructor(private alertService: AlertService) {}
