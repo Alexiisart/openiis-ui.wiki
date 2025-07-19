@@ -19,6 +19,48 @@
 
 ---
 
+## 📦 Instalación
+
+### Opción 1: Con ng-add (Recomendado)
+
+```bash
+ng add openiis-ui
+```
+
+El schematic te guiará para seleccionar un tema y configurará automáticamente tu proyecto.
+
+### Opción 2: Instalación manual
+
+```bash
+npm install openiis-ui
+```
+
+## 🎨 Temas Disponibles
+
+### 1. **Classic** (Por defecto)
+
+Tema clásico y elegante con colores equilibrados.
+
+### 2. **Neutral**
+
+Tema minimalista con colores neutros y sobrios.
+
+### 3. **Vivid**
+
+Tema vibrante y colorido para interfaces más llamativas.
+
+### 4. **Custom**
+
+¡Tema completamente personalizable! Define tus propios colores en la carpeta `styles`:
+
+- `--color-principal`: Color principal
+- `--color-fondo`: Color de fondo
+- `--color-texto`: Color de texto
+
+El sistema generará automáticamente una paleta completa de variaciones a partir de estas variables.
+
+--
+
 ## 📋 Índice de Documentación
 
 ### 🧩 Componentes por Categoría
