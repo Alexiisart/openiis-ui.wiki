@@ -17,7 +17,7 @@ El `OpeniisThemeService` gestiona los temas visuales de la aplicación, proporci
 ## Importación
 
 ```typescript
-import { OpeniisThemeService, OpeniisTheme, CustomThemeConfig } from "./services/theme.service";
+import { OpeniisThemeService, OpeniisTheme, CustomThemeConfig } from "openiis-ui";
 ```
 
 ## Uso Básico
@@ -26,7 +26,7 @@ import { OpeniisThemeService, OpeniisTheme, CustomThemeConfig } from "./services
 
 ```typescript
 import { Component } from "@angular/core";
-import { OpeniisThemeService, OpeniisTheme } from "../services/theme.service";
+import { OpeniisThemeService, OpeniisTheme } from "openiis-ui";
 
 @Component({
   selector: "app-theme-selector",
