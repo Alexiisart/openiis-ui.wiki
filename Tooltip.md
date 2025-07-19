@@ -9,6 +9,42 @@ import { OpeniisTooltipComponent } from 'openiis-ui';
 
 @Component({
   imports: [OpeniisTooltipComponent],
+  styles: `
+  .tooltip-demo-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100px;
+  position: relative;
+}
+
+.tooltip-trigger {
+  position: relative;
+  display: inline-block;
+  padding: var(--space-3) var(--space-6);
+  background: var(--primary-600);
+  color: var(--color-text-inverse);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  text-align: center;
+  min-width: 120px;
+  user-select: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.tooltip-trigger:hover {
+  background: var(--primary-700);
+}
+
+.tooltip-trigger.danger {
+  background: var(--color-error);
+}
+
+.tooltip-trigger.danger:hover {
+  background: #c53030; /* No hay variable exacta, se deja el color original */
+}
 })
 ```
 
