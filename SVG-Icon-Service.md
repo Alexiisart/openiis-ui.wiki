@@ -36,9 +36,9 @@ import { SvgIconDirective, EasyIconDirective } from 'openiis-ui';
 
 ```html
 <!-- Formato: "path,color,width,height" -->
-<div easyIcon="assets/icons/star.svg,#f39c12,24px,24px"></div>
-<div easyIcon="assets/icons/heart.svg,#e74c3c,32px,32px"></div>
-<div easyIcon="assets/icons/user.svg,#3498db,20px,20px"></div>
+<div easyIcon="assets/home.svg,#f39c12,50px"></div>
+<div easyIcon="assets/fixed.svg,#e74c3c,20px"></div>
+<div easyIcon="assets/key.svg,#3498db,60px"></div>
 ```
 
 ### Ejemplos Prácticos
@@ -63,19 +63,10 @@ import { SvgIconDirective, EasyIconDirective } from 'openiis-ui';
 
 #### 4. Icono Dinámico
 
-```html
-<div svgIcon="assets/icons/status.svg" [svgColor]="getStatusColor()" svgSize="24px" [svgRotate]="isLoading ? 360 : 0"></div>
-```
-
-```typescript
-export class MyComponent {
-  isLoading = false;
-
-  getStatusColor(): string {
-    return this.isLoading ? "#f39c12" : "#27ae60";
-  }
-}
-```
+````html
+<div svgIcon="assets/home.svg" [svgColor]="getStatusColor()" svgSize="50px" [svgRotate]="isLoading ? 180 : 0"></div>
+``` ```typescript export class MyComponent { isLoading = false; getStatusColor(): string { return this.isLoading ? "#f39c12" : "#27ae60"; } }
+````
 
 #### 5. Icono con Tema Adaptativo
 
