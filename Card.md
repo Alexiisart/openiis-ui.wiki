@@ -240,6 +240,22 @@ export class MyComponent {
         break;
     }
   }
+
+downloadDocument() {
+    console.log('Downloading document...');
+  }
+
+  editDocument() {
+    console.log('Editing document...');
+  }
+
+  shareDocument() {
+    console.log('Sharing document...');
+  }
+
+  deleteDocument() {
+    console.log('Deleting document...');
+  }
 }
 ```
 
