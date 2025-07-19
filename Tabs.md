@@ -49,387 +49,208 @@ import { OpeniisTabsComponent } from 'openiis-ui';
 ### 1. Tabs Básicas
 
 ```html
-<openiis-tabs [tabs]="basicTabs" [activeTab]="activeTab" (tabChange)="onTabChange($event)">
+<openiis-tabs variant="line" size="md" [tabs]="basicTabs">
   <div slot="tab-content-general">
-    <h3>Contenido General</h3>
-    <p>Este es el contenido de la pestaña general.</p>
+    <h3>Configuración General</h3>
+    <p>Aquí puedes configurar las opciones generales del sistema.</p>
+    <ul>
+      <li>Idioma predeterminado</li>
+      <li>Zona horaria</li>
+      <li>Configuración de red</li>
+    </ul>
   </div>
   <div slot="tab-content-perfil">
-    <h3>Perfil</h3>
-    <p>Información del perfil del usuario.</p>
+    <h3>Información del Perfil</h3>
+    <p>Gestiona tu información personal y preferencias.</p>
+    <ul>
+      <li>Datos personales</li>
+      <li>Foto de perfil</li>
+      <li>Información de contacto</li>
+    </ul>
   </div>
   <div slot="tab-content-notificaciones">
-    <h3>Notificaciones</h3>
-    <p>Lista de notificaciones.</p>
+    <h3>Configuración de Notificaciones</h3>
+    <p>Controla cómo y cuándo recibes notificaciones.</p>
+    <ul>
+      <li>Notificaciones por email</li>
+      <li>Notificaciones push</li>
+      <li>Frecuencia de notificaciones</li>
+    </ul>
+  </div>
+  <div slot="tab-content-seguridad">
+    <h3>Configuración de Seguridad</h3>
+    <p>Mantén tu cuenta segura con estas opciones.</p>
+    <ul>
+      <li>Cambiar contraseña</li>
+      <li>Autenticación de dos factores</li>
+      <li>Historial de sesiones</li>
+    </ul>
   </div>
 </openiis-tabs>
 ```
 
 ```typescript
 export class MyComponent {
-  activeTab = "general";
   basicTabs: any[] = [
-    { id: "general", label: "General", active: true },
-    { id: "perfil", label: "Perfil" },
-    { id: "notificaciones", label: "Notificaciones" },
+    {
+      id: "general",
+      label: "General",
+      active: true,
+      icon: "settings",
+    },
+    {
+      id: "perfil",
+      label: "Perfil",
+      icon: "person",
+    },
+    {
+      id: "notificaciones",
+      label: "Notificaciones",
+      icon: "notifications",
+      badge: "3",
+    },
+    {
+      id: "seguridad",
+      label: "Seguridad",
+      icon: "security",
+    },
   ];
-
-  onTabChange(tabId: any) {
-    this.activeTab = tabId;
-    console.log("Tab changed to:", tabId);
-  }
 }
 ```
 
-### 2. Tabs con Iconos
+### 2. Tabs Pills
 
 ```html
-<openiis-tabs [tabs]="iconTabs" [activeTab]="activeIconTab" (tabChange)="onIconTabChange($event)">
+<openiis-tabs variant="pills" size="md" [tabs]="pillsTabs">
   <div slot="tab-content-dashboard">
-    <h3>Dashboard</h3>
-    <p>Panel principal con métricas.</p>
+    <h3>Panel de Control</h3>
+    <p>Vista general de todas las métricas importantes del sistema.</p>
   </div>
   <div slot="tab-content-analytics">
-    <h3>Analytics</h3>
-    <p>Análisis y reportes.</p>
+    <h3>Análisis de Datos</h3>
+    <p>Análisis detallado del rendimiento y tendencias.</p>
   </div>
   <div slot="tab-content-reports">
-    <h3>Reports</h3>
-    <p>Reportes detallados.</p>
+    <h3>Reportes Generados</h3>
+    <p>Lista de todos los reportes disponibles en el sistema.</p>
+  </div>
+  <div slot="tab-content-settings2">
+    <h3>Configuración del Sistema</h3>
+    <p>Opciones avanzadas de configuración del sistema.</p>
   </div>
 </openiis-tabs>
 ```
 
 ```typescript
 export class MyComponent {
-  activeIconTab = "dashboard";
-  iconTabs: any[] = [
-    { id: "dashboard", label: "Dashboard", icon: "dashboard", active: true },
-    { id: "analytics", label: "Analytics", icon: "analytics" },
-    { id: "reports", label: "Reports", icon: "assessment" },
+  pillsTabs: any[] = [
+    {
+      id: "dashboard",
+      label: "Panel de Control",
+      active: true,
+      icon: "dashboard",
+    },
+    {
+      id: "analytics",
+      label: "Análisis de Datos",
+      icon: "analytics",
+    },
+    {
+      id: "reports",
+      label: "Reportes Generados",
+      icon: "assessment",
+      badge: "5",
+    },
+    {
+      id: "settings2",
+      label: "Configuración del Sistema",
+      icon: "settings",
+    },
   ];
-
-  onIconTabChange(tabId: any) {
-    this.activeIconTab = tabId;
-  }
 }
 ```
 
-### 3. Tabs con Badges
+### 3. Tabs Cards
 
 ```html
-<openiis-tabs [tabs]="badgeTabs" [activeTab]="activeBadgeTab" (tabChange)="onBadgeTabChange($event)">
-  <div slot="tab-content-mensajes">
-    <h3>Mensajes</h3>
-    <p>Lista de mensajes recibidos.</p>
-  </div>
-  <div slot="tab-content-alertas">
-    <h3>Alertas</h3>
-    <p>Alertas del sistema.</p>
-  </div>
-  <div slot="tab-content-tareas">
-    <h3>Tareas</h3>
-    <p>Tareas pendientes.</p>
-  </div>
-</openiis-tabs>
-```
-
-```typescript
-export class MyComponent {
-  activeBadgeTab = "mensajes";
-  badgeTabs: any[] = [
-    { id: "mensajes", label: "Mensajes", badge: 5, active: true },
-    { id: "alertas", label: "Alertas", badge: 2 },
-    { id: "tareas", label: "Tareas", badge: 8 },
-  ];
-
-  onBadgeTabChange(tabId: any) {
-    this.activeBadgeTab = tabId;
-  }
-}
-```
-
-### 4. Tabs con Diferentes Variantes
-
-```html
-<!-- Tabs Line (default) -->
-<openiis-tabs variant="line" [tabs]="lineTabs" (tabChange)="onLineTabChange($event)">
+<openiis-tabs variant="cards" size="md" [tabs]="cardsTabs">
   <div slot="tab-content-overview">
-    <h3>Overview</h3>
-    <p>Vista general del sistema.</p>
+    <h3>Resumen del Proyecto</h3>
+    <p>Información general y estadísticas del proyecto actual.</p>
   </div>
   <div slot="tab-content-details">
-    <h3>Details</h3>
-    <p>Detalles específicos.</p>
+    <h3>Detalles Técnicos</h3>
+    <p>Especificaciones técnicas y documentación del proyecto.</p>
   </div>
-</openiis-tabs>
-
-<!-- Tabs Pills -->
-<openiis-tabs variant="pills" [tabs]="pillTabs" (tabChange)="onPillTabChange($event)">
-  <div slot="tab-content-categoria1">
-    <h3>Categoría 1</h3>
-    <p>Contenido de la categoría 1.</p>
-  </div>
-  <div slot="tab-content-categoria2">
-    <h3>Categoría 2</h3>
-    <p>Contenido de la categoría 2.</p>
-  </div>
-</openiis-tabs>
-
-<!-- Tabs Cards -->
-<openiis-tabs variant="cards" [tabs]="cardTabs" (tabChange)="onCardTabChange($event)">
-  <div slot="tab-content-seccion1">
-    <h3>Sección 1</h3>
-    <p>Contenido de la sección 1.</p>
-  </div>
-  <div slot="tab-content-seccion2">
-    <h3>Sección 2</h3>
-    <p>Contenido de la sección 2.</p>
-  </div>
-</openiis-tabs>
-
-<!-- Tabs Buttons -->
-<openiis-tabs variant="buttons" [tabs]="buttonTabs" (tabChange)="onButtonTabChange($event)">
-  <div slot="tab-content-accion1">
-    <h3>Acción 1</h3>
-    <p>Resultado de la acción 1.</p>
-  </div>
-  <div slot="tab-content-accion2">
-    <h3>Acción 2</h3>
-    <p>Resultado de la acción 2.</p>
+  <div slot="tab-content-history">
+    <h3>Historial de Cambios</h3>
+    <p>Log completo de todas las modificaciones realizadas.</p>
   </div>
 </openiis-tabs>
 ```
 
 ```typescript
 export class MyComponent {
-  // Line tabs
-  lineTabs: any[] = [
-    { id: "overview", label: "Overview", active: true },
-    { id: "details", label: "Details" },
+  cardsTabs: any[] = [
+    {
+      id: "overview",
+      label: "Resumen del Proyecto",
+      active: true,
+      icon: "fast_forward",
+    },
+    {
+      id: "details",
+      label: "Detalles Técnicos",
+      icon: "info",
+    },
+    {
+      id: "history",
+      label: "Historial de Cambios",
+      icon: "history",
+    },
   ];
-
-  // Pill tabs
-  pillTabs: any[] = [
-    { id: "categoria1", label: "Categoría 1", active: true },
-    { id: "categoria2", label: "Categoría 2" },
-  ];
-
-  // Card tabs
-  cardTabs: any[] = [
-    { id: "seccion1", label: "Sección 1", active: true },
-    { id: "seccion2", label: "Sección 2" },
-  ];
-
-  // Button tabs
-  buttonTabs: any[] = [
-    { id: "accion1", label: "Acción 1", active: true },
-    { id: "accion2", label: "Acción 2" },
-  ];
-
-  onLineTabChange(tabId: any) {
-    console.log("Line tab changed:", tabId);
-  }
-
-  onPillTabChange(tabId: any) {
-    console.log("Pill tab changed:", tabId);
-  }
-
-  onCardTabChange(tabId: any) {
-    console.log("Card tab changed:", tabId);
-  }
-
-  onButtonTabChange(tabId: any) {
-    console.log("Button tab changed:", tabId);
-  }
 }
 ```
 
-### 5. Tabs con Diferentes Tamaños
+### 4. Tabs Buttons
 
 ```html
-<openiis-tabs size="sm" [tabs]="smallTabs" (tabChange)="onSmallTabChange($event)">
-  <div slot="tab-content-compact">
-    <h3>Compact</h3>
-    <p>Contenido compacto.</p>
-  </div>
-</openiis-tabs>
-
-<openiis-tabs size="md" [tabs]="mediumTabs" (tabChange)="onMediumTabChange($event)">
-  <div slot="tab-content-medium">
-    <h3>Medium</h3>
-    <p>Contenido mediano.</p>
-  </div>
-</openiis-tabs>
-
-<openiis-tabs size="lg" [tabs]="largeTabs" (tabChange)="onLargeTabChange($event)">
-  <div slot="tab-content-large">
-    <h3>Large</h3>
-    <p>Contenido grande.</p>
-  </div>
-</openiis-tabs>
-```
-
-```typescript
-export class MyComponent {
-  smallTabs: any[] = [{ id: "compact", label: "Compact", active: true }];
-
-  mediumTabs: any[] = [{ id: "medium", label: "Medium", active: true }];
-
-  largeTabs: any[] = [{ id: "large", label: "Large", active: true }];
-
-  onSmallTabChange(tabId: any) {
-    console.log("Small tab changed:", tabId);
-  }
-
-  onMediumTabChange(tabId: any) {
-    console.log("Medium tab changed:", tabId);
-  }
-
-  onLargeTabChange(tabId: any) {
-    console.log("Large tab changed:", tabId);
-  }
-}
-```
-
-### 6. Tabs con Tooltips
-
-```html
-<openiis-tabs [tabs]="tooltipTabs" (tabChange)="onTooltipTabChange($event)">
+<openiis-tabs variant="buttons" size="md" [tabs]="buttonsTabs">
   <div slot="tab-content-edit">
-    <h3>Editar</h3>
-    <p>Modificar información.</p>
+    <h3>Modo de Edición</h3>
+    <p>Editor de contenido con todas las herramientas de edición disponibles.</p>
   </div>
   <div slot="tab-content-preview">
     <h3>Vista Previa</h3>
-    <p>Ver antes de publicar.</p>
+    <p>Previsualiza cómo se verá el contenido antes de publicarlo.</p>
   </div>
   <div slot="tab-content-publish">
-    <h3>Publicar</h3>
-    <p>Hacer público el contenido.</p>
+    <h3>Opciones de Publicación</h3>
+    <p>Configura las opciones de publicación y distribución del contenido.</p>
   </div>
 </openiis-tabs>
 ```
 
 ```typescript
 export class MyComponent {
-  tooltipTabs: any[] = [
+  buttonsTabs: any[] = [
     {
       id: "edit",
-      label: "Editar",
-      tooltip: "Modificar la información del elemento",
+      label: "Modo de Edición",
       active: true,
+      icon: "edit",
     },
     {
       id: "preview",
       label: "Vista Previa",
-      tooltip: "Ver cómo se verá antes de publicar",
+      icon: "preview",
     },
     {
       id: "publish",
-      label: "Publicar",
-      tooltip: "Hacer público el contenido",
+      label: "Opciones de Publicación",
+      icon: "publish",
     },
   ];
-
-  onTooltipTabChange(tabId: any) {
-    console.log("Tooltip tab changed:", tabId);
-  }
-}
-```
-
-### 7. Tabs con Estados Deshabilitados
-
-```html
-<openiis-tabs [tabs]="disabledTabs" (tabChange)="onDisabledTabChange($event)">
-  <div slot="tab-content-active">
-    <h3>Activo</h3>
-    <p>Contenido activo disponible.</p>
-  </div>
-  <div slot="tab-content-pending">
-    <h3>Pendiente</h3>
-    <p>Contenido en proceso.</p>
-  </div>
-  <div slot="tab-content-disabled">
-    <h3>Deshabilitado</h3>
-    <p>Contenido no disponible.</p>
-  </div>
-</openiis-tabs>
-```
-
-```typescript
-export class MyComponent {
-  disabledTabs: any[] = [
-    { id: "active", label: "Activo", active: true },
-    { id: "pending", label: "Pendiente", disabled: true },
-    { id: "disabled", label: "Deshabilitado", disabled: true },
-  ];
-
-  onDisabledTabChange(tabId: any) {
-    console.log("Disabled tab changed:", tabId);
-  }
-}
-```
-
-### 8. Tabs Complejas con Todo
-
-```html
-<openiis-tabs variant="cards" size="lg" [tabs]="complexTabs" (tabChange)="onComplexTabChange($event)">
-  <div slot="tab-content-dashboard">
-    <h3>Dashboard</h3>
-    <p>Panel principal con métricas y gráficos.</p>
-  </div>
-  <div slot="tab-content-users">
-    <h3>Usuarios</h3>
-    <p>Gestión de usuarios del sistema.</p>
-  </div>
-  <div slot="tab-content-settings">
-    <h3>Configuración</h3>
-    <p>Ajustes del sistema.</p>
-  </div>
-  <div slot="tab-content-reports">
-    <h3>Reportes</h3>
-    <p>Reportes y análisis.</p>
-  </div>
-</openiis-tabs>
-```
-
-```typescript
-export class MyComponent {
-  complexTabs: any[] = [
-    {
-      id: "dashboard",
-      label: "Dashboard",
-      icon: "dashboard",
-      badge: 3,
-      tooltip: "Panel principal del sistema",
-      active: true,
-    },
-    {
-      id: "users",
-      label: "Usuarios",
-      icon: "people",
-      badge: 12,
-      tooltip: "Gestionar usuarios",
-    },
-    {
-      id: "settings",
-      label: "Configuración",
-      icon: "settings",
-      tooltip: "Ajustes del sistema",
-    },
-    {
-      id: "reports",
-      label: "Reportes",
-      icon: "assessment",
-      badge: 5,
-      tooltip: "Ver reportes y análisis",
-    },
-  ];
-
-  onComplexTabChange(tabId: any) {
-    console.log("Complex tab changed:", tabId);
-  }
 }
 ```
 
