@@ -1,6 +1,6 @@
 # Toast
 
-Notificaciones toast para mostrar mensajes temporales con diferentes tipos y posiciones.
+Notificación temporal que aparece en la esquina superior derecha con diferentes tipos de alerta.
 
 ## 📦 Instalación
 
@@ -30,20 +30,9 @@ import { OpeniisToastComponent, OpeniisButtonComponent } from 'openiis-ui';
 | Tipo      | Color   | Icono | Uso               |
 | --------- | ------- | ----- | ----------------- |
 | `success` | Verde   | ✓     | Operación exitosa |
-| `error`   | Rojo    | ✗     | Error o problema  |
+| `danger`  | Rojo    | ✗     | Error o problema  |
 | `warning` | Naranja | ⚠    | Advertencia       |
 | `info`    | Azul    | ℹ    | Información       |
-
-## 📍 Posiciones
-
-| Posición        | Ubicación                  |
-| --------------- | -------------------------- |
-| `top-right`     | Esquina superior derecha   |
-| `top-left`      | Esquina superior izquierda |
-| `bottom-right`  | Esquina inferior derecha   |
-| `bottom-left`   | Esquina inferior izquierda |
-| `top-center`    | Centro superior            |
-| `bottom-center` | Centro inferior            |
 
 ## 💡 Ejemplos Prácticos
 
@@ -62,7 +51,6 @@ export class MyComponent {
   successData: any = {
     type: "success",
     message: "Datos guardados correctamente",
-    position: "top-right",
     duration: 3000,
   };
 
@@ -89,9 +77,8 @@ export class MyComponent {
   showError = false;
 
   errorData: any = {
-    type: "error",
+    type: "danger",
     message: "Error de conexión",
-    position: "top-center",
     duration: 5000,
   };
 
@@ -120,7 +107,6 @@ export class MyComponent {
   warningData: any = {
     type: "warning",
     message: "Sesión expirando pronto",
-    position: "bottom-right",
     duration: 4000,
   };
 
@@ -149,7 +135,6 @@ export class MyComponent {
   infoData: any = {
     type: "info",
     message: "Nueva actualización disponible",
-    position: "top-left",
     duration: 3000,
   };
 
@@ -172,38 +157,34 @@ export class ToastService {
   private toastSubject = new BehaviorSubject(null);
   public toast$ = this.toastSubject.asObservable();
 
-  showSuccess(message, position = "top-right", duration = 3000) {
+  showSuccess(message, duration = 3000) {
     this.toastSubject.next({
       type: "success",
       message,
-      position,
       duration,
     });
   }
 
-  showError(message, position = "top-center", duration = 5000) {
+  showError(message, duration = 5000) {
     this.toastSubject.next({
-      type: "error",
+      type: "danger",
       message,
-      position,
       duration,
     });
   }
 
-  showWarning(message, position = "bottom-right", duration = 4000) {
+  showWarning(message, duration = 4000) {
     this.toastSubject.next({
       type: "warning",
       message,
-      position,
       duration,
     });
   }
 
-  showInfo(message, position = "top-left", duration = 3000) {
+  showInfo(message, duration = 3000) {
     this.toastSubject.next({
       type: "info",
       message,
-      position,
       duration,
     });
   }
@@ -267,27 +248,25 @@ export class MyComponent {
 
 ```typescript
 interface ToastData {
-  type: "success" | "error" | "warning" | "info"; // Tipo de toast
   message: string; // Mensaje a mostrar
-  position?: "top-right" | "top-left" | "bottom-right" | "bottom-left" | "top-center" | "bottom-center"; // Posición (opcional)
+  type?: "success" | "warning" | "danger" | "info"; // Tipo de toast (opcional)
   duration?: number; // Duración en ms (opcional)
 }
 ```
 
 ## ⚡ Comportamiento
 
-- **Auto-cierre**: Se cierra automáticamente según duración
-- **Cierre manual**: Clic en botón X
-- **Posiciones**: 6 posiciones diferentes disponibles
-- **Responsive**: Se adapta a diferentes tamaños de pantalla
-- **Accesible**: Navegación por teclado incluida
+- **Auto-cierre**: Se cierra automáticamente según duración (default: 3000ms)
+- **Posición fija**: Esquina superior derecha
+- **Animación**: Slide in desde la derecha
+- **Responsive**: Se adapta a móviles
+- **Glass morphism**: Efecto translúcido con blur
 
 ## ✅ Características
 
-- ✅ 4 tipos de toast (success, error, warning, info)
-- ✅ 6 posiciones diferentes
+- ✅ 4 tipos de toast (success, warning, danger, info)
 - ✅ Duración configurable
-- ✅ Auto-cierre y cierre manual
+- ✅ Auto-cierre automático
 - ✅ Completamente responsive
 - ✅ Integración con temas Openiis UI
 - ✅ Accesibilidad incluida
@@ -295,13 +274,12 @@ interface ToastData {
 
 ## 🚨 Solución de Problemas
 
-| Problema              | Solución                                                            |
-| --------------------- | ------------------------------------------------------------------- |
-| Toast no se muestra   | Verifica `isVisible = true` y `data` no null                        |
-| Tipo no se aplica     | Verifica que `type` esté en ['success', 'error', 'warning', 'info'] |
-| Posición incorrecta   | Verifica que `position` esté en las 6 posiciones válidas            |
-| Estilos no se aplican | Asegúrate de que el tema Openiis UI esté configurado                |
-| No se auto-cierra     | Verifica que `duration` esté definido y sea mayor a 0               |
+| Problema              | Solución                                                             |
+| --------------------- | -------------------------------------------------------------------- |
+| Toast no se muestra   | Verifica `isVisible = true` y `data` no null                         |
+| Tipo no se aplica     | Verifica que `type` esté en ['success', 'warning', 'danger', 'info'] |
+| Estilos no se aplican | Asegúrate de que el tema Openiis UI esté configurado                 |
+| No se auto-cierra     | Verifica que `duration` esté definido y sea mayor a 0                |
 
 ## 🐞 Reportar Problemas
 
