@@ -77,24 +77,6 @@ import { OpeniisCardComponent } from 'openiis-ui';
 | `danger`  | Color de peligro       | Errores              |
 | `info`    | Color informativo      | Información          |
 
-## 🏗️ Interfaces
-
-```typescript
-interface CardButton {
-  id: string;
-  icon: string;
-  tooltip?: string;
-  disabled?: boolean;
-  loading?: boolean;
-  variant?: "primary" | "secondary" | "success" | "warning" | "danger" | "info" | "outline-primary" | "outline-secondary" | "outline-success" | "outline-warning" | "outline-danger" | "outline-info" | "ghost" | "text" | "link" | "subtle" | "icon";
-  ariaLabel?: string;
-}
-
-type CardSize = "xs" | "sm" | "md" | "lg" | "xl";
-type CardVariant = "default" | "bordered" | "elevated" | "outlined" | "filled";
-type CardType = "default" | "primary" | "success" | "warning" | "danger" | "info";
-```
-
 ## 💡 Ejemplos Prácticos
 
 ### 1. Card Básica
@@ -330,6 +312,24 @@ export class MyComponent {
 export class MyComponent {
   // Grid de cards responsive
 }
+```
+
+## 🏗️ Interfaces
+
+```typescript
+interface CardButton {
+  id: string;
+  icon: string;
+  tooltip?: string;
+  disabled?: boolean;
+  loading?: boolean;
+  variant?: "primary" | "secondary" | "success" | "warning" | "danger" | "info" | "outline-primary" | "outline-secondary" | "outline-success" | "outline-warning" | "outline-danger" | "outline-info" | "ghost" | "text" | "link" | "subtle" | "icon";
+  ariaLabel?: string;
+}
+
+type CardSize = "xs" | "sm" | "md" | "lg" | "xl";
+type CardVariant = "default" | "bordered" | "elevated" | "outlined" | "filled";
+type CardType = "default" | "primary" | "success" | "warning" | "danger" | "info";
 ```
 
 ## ⚡ Comportamiento
