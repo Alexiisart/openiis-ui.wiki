@@ -1,49 +1,31 @@
-# Alert Modal Component
+# Alert Modal
 
-## Descripción
+Modal de alerta para mostrar mensajes informativos con diferentes tipos de alerta.
 
-El componente `AlertModalComponent` es un modal de alerta que muestra mensajes informativos al usuario. Soporta diferentes tipos de alerta (success, warning, danger, info) y puede cerrarse automáticamente después de un tiempo determinado.
-
-## Características
-
-- ✅ 4 tipos de alerta: success, warning, danger, info
-- ✅ Cierre automático con duración configurable
-- ✅ Cierre manual con botón y overlay
-- ✅ Títulos automáticos según el tipo
-- ✅ Estilos diferenciados por tipo
-- ✅ Completamente responsive
-- ✅ Fácil de usar con una sola línea
-
-## Uso Básico
-
-```html
-<app-alert-modal [isVisible]="showAlert" [data]="alertData" (closed)="onAlertClosed()"> </app-alert-modal>
-```
-
-## Props
-
-| Prop        | Tipo                | Defecto | Descripción                         |
-| ----------- | ------------------- | ------- | ----------------------------------- |
-| `isVisible` | `boolean`           | `false` | Controla la visibilidad del modal   |
-| `data`      | `AlertData \| null` | `null`  | Datos de configuración de la alerta |
-
-## Eventos
-
-| Evento   | Tipo   | Descripción                       |
-| -------- | ------ | --------------------------------- |
-| `closed` | `void` | Emitido cuando se cierra el modal |
-
-## Interfaz AlertData
+## 📦 Instalación
 
 ```typescript
-interface AlertData {
-  message: string; // Mensaje de la alerta
-  type: "success" | "warning" | "danger" | "info"; // Tipo de alerta
-  duration?: number; // Duración en milisegundos (opcional)
-}
+import { OpeniisAlertModalComponent, AlertData } from 'openiis-ui';
+
+@Component({
+  imports: [OpeniisAlertModalComponent],
+})
 ```
 
-## Tipos de Alerta
+## ⚙️ Properties
+
+| Property    | Tipo                | Default | Descripción                |
+| ----------- | ------------------- | ------- | -------------------------- |
+| `isVisible` | `boolean`           | `false` | Controla la visibilidad    |
+| `data`      | `AlertData \| null` | `null`  | Configuración de la alerta |
+
+## 📡 Events
+
+| Event    | Tipo   | Descripción       |
+| -------- | ------ | ----------------- |
+| `closed` | `void` | Emitido al cerrar |
+
+## 🎨 Tipos de Alerta
 
 | Tipo      | Título      | Color   | Uso                  |
 | --------- | ----------- | ------- | -------------------- |
@@ -52,186 +34,77 @@ interface AlertData {
 | `danger`  | Error       | Rojo    | Errores y fallos     |
 | `info`    | Información | Azul    | Información general  |
 
-## Ejemplos
+## 💡 Ejemplos Prácticos
 
-### Alerta de éxito
+### 1. Alerta de Éxito
 
 ```typescript
-// En el componente
-successAlert: AlertData = {
-  message: 'La tarea se ha guardado correctamente',
-  type: 'success',
-  duration: 3000 // Se cierra automáticamente en 3 segundos
-};
+export class MyComponent {
+  showAlert = false;
 
-showSuccessAlert = false;
+  alertData: AlertData = {
+    message: "Datos guardados correctamente",
+    buttonText: "Entendido",
+    type: "success",
+  };
 
-saveTask() {
-  // Lógica para guardar tarea
-  this.showSuccessAlert = true;
-}
+  saveData() {
+    this.dataService.save().subscribe(() => {
+      this.showAlert = true;
+    });
+  }
 
-onAlertClosed() {
-  this.showSuccessAlert = false;
+  onAlertClosed() {
+    this.showAlert = false;
+  }
 }
 ```
 
 ```html
-<app-alert-modal [isVisible]="showSuccessAlert" [data]="successAlert" (closed)="onAlertClosed()"> </app-alert-modal>
+<openiis-alert-modal [isVisible]="showAlert" [data]="alertData" (closed)="onAlertClosed()"> </openiis-alert-modal>
 ```
 
-### Alerta de advertencia
+### 2. Alerta de Error
 
 ```typescript
-warningAlert: AlertData = {
-  message: 'Tienes tareas pendientes que vencen hoy',
-  type: 'warning'
-  // Sin duration - se cierra manualmente
-};
+export class MyComponent {
+  showAlert = false;
 
-showWarningAlert = false;
+  alertData: AlertData = {
+    message: "Error de conexión. Verifica tu internet.",
+    buttonText: "Reintentar",
+    type: "danger",
+  };
 
-checkPendingTasks() {
-  if (this.hasPendingTasks()) {
-    this.showWarningAlert = true;
+  handleError() {
+    this.showAlert = true;
   }
 }
 ```
 
-### Alerta de error
-
-```typescript
-errorAlert: AlertData = {
-  message: 'Error al conectar con el servidor. Inténtalo de nuevo.',
-  type: 'danger',
-  duration: 5000 // 5 segundos para errores
-};
-
-showErrorAlert = false;
-
-handleError(error: any) {
-  console.error('Error:', error);
-  this.showErrorAlert = true;
-}
-```
-
-### Alerta de información
-
-```typescript
-infoAlert: AlertData = {
-  message: 'Recuerda que puedes usar atajos de teclado para navegar más rápido',
-  type: 'info',
-  duration: 4000
-};
-
-showInfoAlert = false;
-
-showTips() {
-  this.showInfoAlert = true;
-}
-```
-
-## Ejemplos de Uso Común
-
-### Confirmación de operaciones
-
-```typescript
-// Después de eliminar un elemento
-deleteConfirmation: AlertData = {
-  message: 'El elemento se ha eliminado correctamente',
-  type: 'success',
-  duration: 2000
-};
-
-deleteItem(id: string) {
-  this.itemService.delete(id).subscribe({
-    next: () => {
-      this.showDeleteConfirmation = true;
-    },
-    error: (error) => {
-      this.handleError(error);
-    }
-  });
-}
-```
-
-### Validación de formularios
-
-```typescript
-// Validación de campos requeridos
-validationAlert: AlertData = {
-  message: 'Por favor, completa todos los campos requeridos',
-  type: 'warning'
-};
-
-validateForm() {
-  if (!this.form.valid) {
-    this.showValidationAlert = true;
-    return false;
-  }
-  return true;
-}
-```
-
-### Notificaciones del sistema
-
-```typescript
-// Notificación de auto-guardado
-autoSaveAlert: AlertData = {
-  message: 'Cambios guardados automáticamente',
-  type: 'info',
-  duration: 1500
-};
-
-autoSave() {
-  this.saveChanges().then(() => {
-    this.showAutoSaveAlert = true;
-  });
-}
-```
-
-## Comportamiento de Cierre
-
-### Cierre automático
-
-- Si se especifica `duration`, el modal se cierra automáticamente después de ese tiempo
-- La duración se especifica en milisegundos
-- Si no se especifica `duration`, el modal permanece abierto hasta cerrarse manualmente
-
-### Cierre manual
-
-- **Clic en overlay**: Cierra el modal
-- **Botón X**: Cierra el modal
-- **Botón Aceptar**: Cierra el modal
-- **Tecla Escape**: Cierra el modal
-
-## Servicio de Alertas (Recomendado)
-
-Para un uso más eficiente, recomendamos crear un servicio:
+### 3. Servicio de Alertas
 
 ```typescript
 // alert.service.ts
-@Injectable({
-  providedIn: "root",
-})
+@Injectable({ providedIn: "root" })
 export class AlertService {
   private alertSubject = new BehaviorSubject<AlertData | null>(null);
   public alert$ = this.alertSubject.asObservable();
 
-  showSuccess(message: string, duration = 3000) {
-    this.alertSubject.next({ message, type: "success", duration });
+  showSuccess(message: string, buttonText = "Entendido") {
+    this.alertSubject.next({ message, buttonText, type: "success" });
   }
 
-  showWarning(message: string, duration?: number) {
-    this.alertSubject.next({ message, type: "warning", duration });
+  showError(message: string, buttonText = "Reintentar") {
+    this.alertSubject.next({ message, buttonText, type: "danger" });
   }
 
-  showError(message: string, duration = 5000) {
-    this.alertSubject.next({ message, type: "danger", duration });
+  showWarning(message: string, buttonText = "Entendido") {
+    this.alertSubject.next({ message, buttonText, type: "warning" });
   }
 
-  showInfo(message: string, duration = 4000) {
-    this.alertSubject.next({ message, type: "info", duration });
+  showInfo(message: string, buttonText = "Entendido") {
+    this.alertSubject.next({ message, buttonText, type: "info" });
   }
 
   close() {
@@ -241,48 +114,61 @@ export class AlertService {
 ```
 
 ```typescript
-// En el componente
-constructor(private alertService: AlertService) {}
+// Componente usando servicio
+export class MyComponent {
+  alertData: AlertData | null = null;
+  showAlert = false;
 
-ngOnInit() {
-  this.alertService.alert$.subscribe(alert => {
-    this.alertData = alert;
-    this.showAlert = !!alert;
-  });
+  constructor(private alertService: AlertService) {}
+
+  ngOnInit() {
+    this.alertService.alert$.subscribe((alert) => {
+      this.alertData = alert;
+      this.showAlert = !!alert;
+    });
+  }
+
+  saveData() {
+    this.dataService.save().subscribe({
+      next: () => this.alertService.showSuccess("Guardado exitoso"),
+      error: () => this.alertService.showError("Error al guardar"),
+    });
+  }
 }
-
-// Uso
-this.alertService.showSuccess('Operación completada');
-this.alertService.showError('Error al procesar');
 ```
 
-## Duraciones Recomendadas
+## 🏗️ Interfaces
 
-| Tipo      | Duración     | Razón                |
-| --------- | ------------ | -------------------- |
-| `success` | 2000-3000ms  | Confirmación rápida  |
-| `info`    | 3000-4000ms  | Información moderada |
-| `warning` | Sin duración | Requiere atención    |
-| `danger`  | 5000ms+      | Errores importantes  |
+```typescript
+interface AlertData {
+  message: string; // Mensaje de la alerta
+  buttonText: string; // Texto del botón
+  type: "success" | "warning" | "danger" | "info"; // Tipo
+}
+```
 
-## Dependencias
+## ⚡ Comportamiento
 
-- `@angular/common`
+- **Cierre manual**: Clic overlay, botón X, botón Aceptar, Escape
+- **Títulos automáticos**: Se generan según el tipo de alerta
+- **Estilos diferenciados**: Cada tipo tiene su color y estilo
 
-## Estilos CSS
+## ✅ Características
 
-El componente incluye estilos CSS que soportan:
+- ✅ 4 tipos de alerta (success, warning, danger, info)
+- ✅ Cierre manual (overlay, botón X, botón Aceptar, escape)
+- ✅ Títulos automáticos por tipo
+- ✅ Estilos diferenciados por tipo
+- ✅ Completamente responsive
+- ✅ Integración con temas Openiis UI
+- ✅ Soporte modo oscuro
+- ✅ Accesibilidad incluida
 
-- Colores diferenciados por tipo de alerta
-- Overlay semitransparente
-- Centrado responsivo
-- Animaciones de entrada
-- Diseño responsivo
+## 🚨 Solución de Problemas
 
-## Notas
-
-- Los títulos se generan automáticamente según el tipo de alerta
-- El componente es completamente independiente y no requiere configuración adicional
-- Es compatible con todos los navegadores modernos
-- Se puede usar múltiples veces en la misma página
-- La duración es opcional y permite control granular del tiempo de visualización
+| Problema              | Solución                                             |
+| --------------------- | ---------------------------------------------------- |
+| Modal no se muestra   | Verifica `isVisible = true` y `data` no null         |
+| Estilos no se aplican | Asegúrate de que el tema Openiis UI esté configurado |
+| Botón no responde     | Verifica que `buttonText` esté definido en `data`    |
+| Título no aparece     | El título se genera automáticamente según el tipo    |
