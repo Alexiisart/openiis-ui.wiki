@@ -40,13 +40,30 @@ Tema vibrante y colorido para interfaces más llamativas.
 
 ### 4. **Custom**
 
-¡Tema completamente personalizable! Define tus propios colores en la carpeta `styles`:
+## 🎨 Temas Disponibles
 
-- `--color-principal`: Color principal
-- `--color-fondo`: Color de fondo
-- `--color-texto`: Color de texto
+### 1. **Classic** (Por defecto)
 
-El sistema generará automáticamente una paleta completa de variaciones a partir de estas variables.
+Tema clásico y elegante con colores equilibrados.
+
+### 2. **Neutral**
+
+Tema minimalista con colores neutros y sobrios.
+
+### 3. **Vivid**
+
+Tema vibrante y colorido para interfaces más llamativas.
+
+### 4. **Custom**
+
+¡Tema completamente personalizable! Puedes definir tus propios colores en la carpeta `styles` utilizando las siguientes variables:
+
+- `--custom-primary-500`: Color principal
+- `--custom-background`: Color de fondo
+- `--custom-text-primary`: Color de texto principal
+
+Estas variables permitirán que el sistema genere automáticamente una paleta completa de variaciones.
+
 
 --
 
@@ -156,7 +173,7 @@ export class AppComponent {
   --warning-color: #f59e0b;
   --danger-color: #ef4444;
   --border-radius: 8px;
-  --spacing-unit: 8px;
+  --space-1: 8px;
 }
 ```
 
