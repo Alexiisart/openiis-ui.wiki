@@ -1,4 +1,4 @@
-# AlertModal Component
+# Alert Modal Component
 
 ## Descripción
 
