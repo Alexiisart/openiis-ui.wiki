@@ -21,10 +21,6 @@
 
 ## 📋 Índice de Documentación
 
-### 🚀 Primeros Pasos
-
-- [**Guía de Inicio Rápido**](https://github.com/Alexiisart/openiis-ui/wiki/Guia-Rapida) - Instalación, configuración y primeros pasos
-
 ### 🧩 Componentes por Categoría
 
 #### 🚨 Alertas y Notificaciones
