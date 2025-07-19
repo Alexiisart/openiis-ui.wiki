@@ -10,7 +10,6 @@
 ## 🎯 Características Principales
 
 - 🚀 **Angular 19.2** con la sintaxis más moderna
-- 🔄 **Control Flow Blocks** (`@if`, `@for`, `@switch`)
 - 🧩 **Standalone Components** - Sin módulos
 - ♿ **Accesibilidad** completa (ARIA)
 - 🎨 **Customizable** - CSS Variables y temas
