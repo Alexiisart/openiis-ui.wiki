@@ -55,7 +55,7 @@ Estas variables permitirán que el sistema genere automáticamente una paleta co
 
 ### 🧩 Componentes por Categoría
 
-#### 🚨 Alertas y Notificaciones
+#### 🚨 Modales y Notificaciones
 
 - [**Alert Modal**](https://github.com/Alexiisart/openiis-ui/wiki/Alert-Modal) - Modales de alerta y confirmación
 - [**Confirm Modal**](https://github.com/Alexiisart/openiis-ui/wiki/Confirm-Modal) - Diálogos de confirmación
