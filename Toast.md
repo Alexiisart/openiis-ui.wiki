@@ -1,14 +1,14 @@
 # Toast
 
-Notificación temporal que aparece en la esquina superior derecha con diferentes tipos de alerta.
+Notificaciones toast para mostrar mensajes temporales con diferentes tipos y posiciones.
 
 ## 📦 Instalación
 
 ```typescript
-import { OpeniisToastComponent } from 'openiis-ui';
+import { OpeniisToastComponent, OpeniisButtonComponent } from 'openiis-ui';
 
 @Component({
-  imports: [OpeniisToastComponent],
+  imports: [OpeniisToastComponent, OpeniisButtonComponent],
 })
 ```
 
@@ -21,47 +21,57 @@ import { OpeniisToastComponent } from 'openiis-ui';
 
 ## 📡 Events
 
-| Event    | Tipo   | Descripción       |
-| -------- | ------ | ----------------- |
-| `closed` | `void` | Emitido al cerrar |
+| Event    | Tipo   | Descripción                |
+| -------- | ------ | -------------------------- |
+| `closed` | `void` | Emitido al cerrar el toast |
 
 ## 🎨 Tipos de Toast
 
-| Tipo      | Color   | Uso                  |
-| --------- | ------- | -------------------- |
-| `success` | Verde   | Operaciones exitosas |
-| `warning` | Naranja | Avisos importantes   |
-| `danger`  | Rojo    | Errores y fallos     |
-| `info`    | Azul    | Información general  |
+| Tipo      | Color   | Icono | Uso               |
+| --------- | ------- | ----- | ----------------- |
+| `success` | Verde   | ✓     | Operación exitosa |
+| `error`   | Rojo    | ✗     | Error o problema  |
+| `warning` | Naranja | ⚠    | Advertencia       |
+| `info`    | Azul    | ℹ    | Información       |
+
+## 📍 Posiciones
+
+| Posición        | Ubicación                  |
+| --------------- | -------------------------- |
+| `top-right`     | Esquina superior derecha   |
+| `top-left`      | Esquina superior izquierda |
+| `bottom-right`  | Esquina inferior derecha   |
+| `bottom-left`   | Esquina inferior izquierda |
+| `top-center`    | Centro superior            |
+| `bottom-center` | Centro inferior            |
 
 ## 💡 Ejemplos Prácticos
 
 ### 1. Toast de Éxito
 
 ```html
-<openiis-toast [isVisible]="showToast" [data]="toastData" (closed)="onToastClosed()"> </openiis-toast>
+<openiis-toast [isVisible]="showSuccess" [data]="successData" (closed)="onToastClosed()"> </openiis-toast>
 
-<button (click)="action()">Save Data</button>
+<openiis-button text="Show Success Toast" type="success" (clickEvent)="showSuccessToast()"> </openiis-button>
 ```
 
 ```typescript
 export class MyComponent {
-  showToast = false;
+  showSuccess = false;
 
-  toastData: any = {
-    message: "Datos guardados correctamente",
+  successData: any = {
     type: "success",
+    message: "Datos guardados correctamente",
+    position: "top-right",
     duration: 3000,
   };
 
-  action() {
-    this.showToast = true;
-    console.log(this.toastData);
+  showSuccessToast() {
+    this.showSuccess = true;
   }
 
   onToastClosed() {
-    this.showToast = false;
-    console.log("Toast closed");
+    this.showSuccess = false;
   }
 }
 ```
@@ -69,60 +79,91 @@ export class MyComponent {
 ### 2. Toast de Error
 
 ```html
-<openiis-toast [isVisible]="showErrorToast" [data]="errorToastData" (closed)="onErrorToastClosed()"> </openiis-toast>
+<openiis-toast [isVisible]="showError" [data]="errorData" (closed)="onErrorClosed()"> </openiis-toast>
 
-<button (click)="handleError()">Test Error</button>
+<openiis-button text="Show Error Toast" type="danger" (clickEvent)="showErrorToast()"> </openiis-button>
 ```
 
 ```typescript
 export class MyComponent {
-  showErrorToast = false;
+  showError = false;
 
-  errorToastData: any = {
-    message: "Error de conexión. Verifica tu internet.",
-    type: "danger",
+  errorData: any = {
+    type: "error",
+    message: "Error de conexión",
+    position: "top-center",
     duration: 5000,
   };
 
-  handleError() {
-    this.showErrorToast = true;
+  showErrorToast() {
+    this.showError = true;
   }
 
-  onErrorToastClosed() {
-    this.showErrorToast = false;
+  onErrorClosed() {
+    this.showError = false;
   }
 }
 ```
 
-### 3. Toast de Información
+### 3. Toast de Advertencia
 
 ```html
-<openiis-toast [isVisible]="showInfoToast" [data]="infoToastData" (closed)="onInfoToastClosed()"> </openiis-toast>
+<openiis-toast [isVisible]="showWarning" [data]="warningData" (closed)="onWarningClosed()"> </openiis-toast>
 
-<button (click)="showInfo()">Show Info</button>
+<openiis-button text="Show Warning Toast" type="warning" (clickEvent)="showWarningToast()"> </openiis-button>
 ```
 
 ```typescript
 export class MyComponent {
-  showInfoToast = false;
+  showWarning = false;
 
-  infoToastData: any = {
-    message: "Nueva funcionalidad disponible",
-    type: "info",
+  warningData: any = {
+    type: "warning",
+    message: "Sesión expirando pronto",
+    position: "bottom-right",
     duration: 4000,
   };
 
-  showInfo() {
-    this.showInfoToast = true;
+  showWarningToast() {
+    this.showWarning = true;
   }
 
-  onInfoToastClosed() {
-    this.showInfoToast = false;
+  onWarningClosed() {
+    this.showWarning = false;
   }
 }
 ```
 
-### 4. Servicio de Toast
+### 4. Toast de Información
+
+```html
+<openiis-toast [isVisible]="showInfo" [data]="infoData" (closed)="onInfoClosed()"> </openiis-toast>
+
+<openiis-button text="Show Info Toast" type="primary" (clickEvent)="showInfoToast()"> </openiis-button>
+```
+
+```typescript
+export class MyComponent {
+  showInfo = false;
+
+  infoData: any = {
+    type: "info",
+    message: "Nueva actualización disponible",
+    position: "top-left",
+    duration: 3000,
+  };
+
+  showInfoToast() {
+    this.showInfo = true;
+  }
+
+  onInfoClosed() {
+    this.showInfo = false;
+  }
+}
+```
+
+### 5. Servicio de Toast
 
 ```typescript
 // toast.service.ts
@@ -131,20 +172,40 @@ export class ToastService {
   private toastSubject = new BehaviorSubject(null);
   public toast$ = this.toastSubject.asObservable();
 
-  showSuccess(message, duration = 3000) {
-    this.toastSubject.next({ message, type: "success", duration });
+  showSuccess(message, position = "top-right", duration = 3000) {
+    this.toastSubject.next({
+      type: "success",
+      message,
+      position,
+      duration,
+    });
   }
 
-  showError(message, duration = 5000) {
-    this.toastSubject.next({ message, type: "danger", duration });
+  showError(message, position = "top-center", duration = 5000) {
+    this.toastSubject.next({
+      type: "error",
+      message,
+      position,
+      duration,
+    });
   }
 
-  showWarning(message, duration = 4000) {
-    this.toastSubject.next({ message, type: "warning", duration });
+  showWarning(message, position = "bottom-right", duration = 4000) {
+    this.toastSubject.next({
+      type: "warning",
+      message,
+      position,
+      duration,
+    });
   }
 
-  showInfo(message, duration = 4000) {
-    this.toastSubject.next({ message, type: "info", duration });
+  showInfo(message, position = "top-left", duration = 3000) {
+    this.toastSubject.next({
+      type: "info",
+      message,
+      position,
+      duration,
+    });
   }
 
   close() {
@@ -155,6 +216,14 @@ export class ToastService {
 
 ```html
 <openiis-toast [isVisible]="showToast" [data]="toastData" (closed)="onToastClosed()"> </openiis-toast>
+
+<openiis-button text="Success Toast" type="success" (clickEvent)="showSuccess()"> </openiis-button>
+
+<openiis-button text="Error Toast" type="danger" (clickEvent)="showError()"> </openiis-button>
+
+<openiis-button text="Warning Toast" type="warning" (clickEvent)="showWarning()"> </openiis-button>
+
+<openiis-button text="Info Toast" type="primary" (clickEvent)="showInfo()"> </openiis-button>
 ```
 
 ```typescript
@@ -171,11 +240,20 @@ export class MyComponent {
     });
   }
 
-  saveData() {
-    this.dataService.save().subscribe({
-      next: () => this.toastService.showSuccess("Guardado exitoso"),
-      error: () => this.toastService.showError("Error al guardar"),
-    });
+  showSuccess() {
+    this.toastService.showSuccess("Operación completada con éxito");
+  }
+
+  showError() {
+    this.toastService.showError("Ha ocurrido un error");
+  }
+
+  showWarning() {
+    this.toastService.showWarning("Sesión expirando pronto");
+  }
+
+  showInfo() {
+    this.toastService.showInfo("Nueva funcionalidad disponible");
   }
 
   onToastClosed() {
@@ -189,39 +267,41 @@ export class MyComponent {
 
 ```typescript
 interface ToastData {
-  message: string; // Mensaje del toast
-  type?: "success" | "warning" | "danger" | "info"; // Tipo (opcional)
+  type: "success" | "error" | "warning" | "info"; // Tipo de toast
+  message: string; // Mensaje a mostrar
+  position?: "top-right" | "top-left" | "bottom-right" | "bottom-left" | "top-center" | "bottom-center"; // Posición (opcional)
   duration?: number; // Duración en ms (opcional)
 }
 ```
 
 ## ⚡ Comportamiento
 
-- **Auto-cierre**: Se cierra automáticamente según `duration` (default: 3000ms)
-- **Posición**: Esquina superior derecha
-- **Animación**: Slide in desde la derecha
-- **Responsive**: Se adapta a móviles
-- **Glass morphism**: Efecto translúcido con blur
+- **Auto-cierre**: Se cierra automáticamente según duración
+- **Cierre manual**: Clic en botón X
+- **Posiciones**: 6 posiciones diferentes disponibles
+- **Responsive**: Se adapta a diferentes tamaños de pantalla
+- **Accesible**: Navegación por teclado incluida
 
 ## ✅ Características
 
-- ✅ 4 tipos de toast (success, warning, danger, info)
-- ✅ Auto-cierre configurable
-- ✅ Animaciones suaves
-- ✅ Efecto glass morphism
+- ✅ 4 tipos de toast (success, error, warning, info)
+- ✅ 6 posiciones diferentes
+- ✅ Duración configurable
+- ✅ Auto-cierre y cierre manual
 - ✅ Completamente responsive
-- ✅ Soporte para preferencias de movimiento reducido
 - ✅ Integración con temas Openiis UI
 - ✅ Accesibilidad incluida
+- ✅ Servicio opcional para gestión centralizada
 
 ## 🚨 Solución de Problemas
 
-| Problema                     | Solución                                                |
-| ---------------------------- | ------------------------------------------------------- |
-| Toast no se muestra          | Verifica `isVisible = true` y `data` no null            |
-| No se cierra automáticamente | Verifica que `duration` sea número válido en ms         |
-| Estilos no se aplican        | Asegúrate de que el tema Openiis UI esté configurado    |
-| No aparece en móvil          | El toast se adapta automáticamente a pantallas pequeñas |
+| Problema              | Solución                                                            |
+| --------------------- | ------------------------------------------------------------------- |
+| Toast no se muestra   | Verifica `isVisible = true` y `data` no null                        |
+| Tipo no se aplica     | Verifica que `type` esté en ['success', 'error', 'warning', 'info'] |
+| Posición incorrecta   | Verifica que `position` esté en las 6 posiciones válidas            |
+| Estilos no se aplican | Asegúrate de que el tema Openiis UI esté configurado                |
+| No se auto-cierra     | Verifica que `duration` esté definido y sea mayor a 0               |
 
 ## 🐞 Reportar Problemas
 
