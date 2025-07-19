@@ -50,46 +50,61 @@ type TooltipVariant = "default" | "danger";
 
 ## 💡 Ejemplos Prácticos
 
-### 1. Tooltip Básico con Hover
+### 1. Tooltip Superior
 
 ```html
-<div class="tooltip-container">
-  <div class="tooltip-trigger" (mouseenter)="showTooltip = true" (mouseleave)="showTooltip = false">
-    <span>Hover aquí para ver el tooltip</span>
-    <openiis-tooltip text="Este es un tooltip básico" position="top" variant="default" [visible]="showTooltip"> </openiis-tooltip>
+<div class="tooltip-demo-container">
+  <div class="tooltip-trigger" (mouseenter)="showTooltipTop = true" (mouseleave)="showTooltipTop = false">
+    <span>Hover aquí arriba</span>
+    <openiis-tooltip text="Este es un tooltip en la parte superior" position="top" variant="default" [visible]="showTooltipTop"> </openiis-tooltip>
   </div>
 </div>
 ```
 
 ```typescript
 export class MyComponent {
-  showTooltip = false;
+  showTooltipTop = false;
 }
 ```
 
-### 2. Tooltip en Diferentes Posiciones
+### 2. Tooltip Inferior
 
 ```html
-<div class="tooltip-examples">
-  <!-- Tooltip arriba -->
-  <div class="tooltip-trigger" (mouseenter)="showTooltipTop = true" (mouseleave)="showTooltipTop = false">
-    <span>Hover aquí arriba</span>
-    <openiis-tooltip text="Tooltip en la parte superior" position="top" variant="default" [visible]="showTooltipTop"> </openiis-tooltip>
-  </div>
-
-  <!-- Tooltip abajo -->
+<div class="tooltip-demo-container">
   <div class="tooltip-trigger" (mouseenter)="showTooltipBottom = true" (mouseleave)="showTooltipBottom = false">
     <span>Hover aquí abajo</span>
     <openiis-tooltip text="Tooltip en la parte inferior" position="bottom" variant="default" [visible]="showTooltipBottom"> </openiis-tooltip>
   </div>
+</div>
+```
 
-  <!-- Tooltip izquierda -->
+```typescript
+export class MyComponent {
+  showTooltipBottom = false;
+}
+```
+
+### 3. Tooltip Izquierda
+
+```html
+<div class="tooltip-demo-container">
   <div class="tooltip-trigger" (mouseenter)="showTooltipLeft = true" (mouseleave)="showTooltipLeft = false">
     <span>Hover aquí izquierda</span>
     <openiis-tooltip text="Tooltip a la izquierda" position="left" variant="default" [visible]="showTooltipLeft"> </openiis-tooltip>
   </div>
+</div>
+```
 
-  <!-- Tooltip derecha -->
+```typescript
+export class MyComponent {
+  showTooltipLeft = false;
+}
+```
+
+### 4. Tooltip Derecha
+
+```html
+<div class="tooltip-demo-container">
   <div class="tooltip-trigger" (mouseenter)="showTooltipRight = true" (mouseleave)="showTooltipRight = false">
     <span>Hover aquí derecha</span>
     <openiis-tooltip text="Tooltip a la derecha" position="right" variant="default" [visible]="showTooltipRight"> </openiis-tooltip>
@@ -99,24 +114,31 @@ export class MyComponent {
 
 ```typescript
 export class MyComponent {
-  showTooltipTop = false;
-  showTooltipBottom = false;
-  showTooltipLeft = false;
   showTooltipRight = false;
 }
 ```
 
-### 3. Tooltip con Diferentes Variantes
+### 5. Tooltip Default
 
 ```html
-<div class="tooltip-variants">
-  <!-- Tooltip default -->
+<div class="tooltip-demo-container">
   <div class="tooltip-trigger" (mouseenter)="showTooltipDefault = true" (mouseleave)="showTooltipDefault = false">
     <span>Tooltip normal</span>
     <openiis-tooltip text="Tooltip con variante por defecto" position="top" variant="default" [visible]="showTooltipDefault"> </openiis-tooltip>
   </div>
+</div>
+```
 
-  <!-- Tooltip danger -->
+```typescript
+export class MyComponent {
+  showTooltipDefault = false;
+}
+```
+
+### 6. Tooltip Danger
+
+```html
+<div class="tooltip-demo-container">
   <div class="tooltip-trigger danger" (mouseenter)="showTooltipDanger = true" (mouseleave)="showTooltipDanger = false">
     <span>Tooltip peligro</span>
     <openiis-tooltip text="Tooltip con variante de peligro" position="top" variant="danger" [visible]="showTooltipDanger"> </openiis-tooltip>
@@ -126,52 +148,18 @@ export class MyComponent {
 
 ```typescript
 export class MyComponent {
-  showTooltipDefault = false;
   showTooltipDanger = false;
 }
 ```
 
-### 4. Tooltip Integrado en Botones
+### 7. Tooltip con Contenido Dinámico
 
 ```html
-<openiis-button text="Botón con Tooltip" type="primary" tooltipText="Información adicional del botón" tooltipPosition="top" (clickEvent)="onButtonClick()"> </openiis-button>
-```
-
-```typescript
-export class MyComponent {
-  onButtonClick() {
-    console.log("Botón clickeado");
-  }
-}
-```
-
-### 5. Tooltip en Dropdowns
-
-```html
-<openiis-dropdown [options]="dropdownOptions" [selectedValue]="selectedOption" tooltip="Selecciona una opción del dropdown" tooltipPosition="bottom" (selectionChanged)="onSelectionChange($event)"> </openiis-dropdown>
-```
-
-```typescript
-export class MyComponent {
-  dropdownOptions = [
-    { value: "option1", label: "Opción 1" },
-    { value: "option2", label: "Opción 2" },
-    { value: "option3", label: "Opción 3" },
-  ];
-  selectedOption = "option1";
-
-  onSelectionChange(value: string) {
-    console.log("Opción seleccionada:", value);
-  }
-}
-```
-
-### 6. Tooltip con Contenido Dinámico
-
-```html
-<div class="tooltip-trigger" (mouseenter)="showDynamicTooltip = true" (mouseleave)="showDynamicTooltip = false">
-  <span>Información dinámica</span>
-  <openiis-tooltip [text]="getDynamicTooltipText()" position="top" variant="default" [visible]="showDynamicTooltip"> </openiis-tooltip>
+<div class="tooltip-demo-container">
+  <div class="tooltip-trigger" (mouseenter)="showDynamicTooltip = true" (mouseleave)="showDynamicTooltip = false">
+    <span>Información dinámica</span>
+    <openiis-tooltip [text]="getDynamicTooltipText()" position="top" variant="default" [visible]="showDynamicTooltip"> </openiis-tooltip>
+  </div>
 </div>
 ```
 
@@ -185,12 +173,14 @@ export class MyComponent {
 }
 ```
 
-### 7. Tooltip con Estados Condicionales
+### 8. Tooltip con Estados Condicionales
 
 ```html
-<div class="tooltip-trigger" (mouseenter)="showConditionalTooltip = true" (mouseleave)="showConditionalTooltip = false">
-  <span>{{ buttonText }}</span>
-  <openiis-tooltip [text]="getConditionalTooltipText()" [position]="tooltipPosition" [variant]="tooltipVariant" [visible]="showConditionalTooltip"> </openiis-tooltip>
+<div class="tooltip-demo-container">
+  <div class="tooltip-trigger" (mouseenter)="showConditionalTooltip = true" (mouseleave)="showConditionalTooltip = false">
+    <span>{{ buttonText }}</span>
+    <openiis-tooltip [text]="getConditionalTooltipText()" [position]="tooltipPosition" [variant]="tooltipVariant" [visible]="showConditionalTooltip"> </openiis-tooltip>
+  </div>
 </div>
 ```
 
@@ -217,72 +207,37 @@ export class MyComponent {
 }
 ```
 
-### 8. Tooltip en Iconos
+### 9. Tooltip Integrado en Botones
 
 ```html
-<div class="icon-tooltips">
-  <div class="tooltip-trigger" (mouseenter)="showIconTooltip = true" (mouseleave)="showIconTooltip = false">
-    <span class="material-icons-outlined">info</span>
-    <openiis-tooltip text="Información adicional" position="top" variant="default" [visible]="showIconTooltip"> </openiis-tooltip>
-  </div>
-</div>
+<openiis-button text="Botón con Tooltip" type="primary" tooltipText="Información adicional del botón" tooltipPosition="top" (clickEvent)="onButtonClick()"> </openiis-button>
 ```
 
 ```typescript
 export class MyComponent {
-  showIconTooltip = false;
+  onButtonClick() {
+    console.log("Botón clickeado");
+  }
 }
 ```
 
-### 9. Tooltip con CSS Personalizado
+### 10. Tooltip en Dropdowns
 
 ```html
-<div class="tooltip-trigger custom-tooltip" (mouseenter)="showCustomTooltip = true" (mouseleave)="showCustomTooltip = false">
-  <span>Tooltip personalizado</span>
-  <openiis-tooltip text="Tooltip con estilos personalizados" position="top" variant="default" [visible]="showCustomTooltip"> </openiis-tooltip>
-</div>
-```
-
-```css
-.custom-tooltip {
-  position: relative;
-  display: inline-block;
-  padding: 10px;
-  background: #f0f0f0;
-  border-radius: 4px;
-  cursor: pointer;
-}
-
-.custom-tooltip:hover {
-  background: #e0e0e0;
-}
+<openiis-dropdown [options]="dropdownOptions" [selectedValue]="selectedOption" tooltip="Selecciona una opción del dropdown" tooltipPosition="bottom" (selectionChanged)="onSelectionChange($event)"> </openiis-dropdown>
 ```
 
 ```typescript
 export class MyComponent {
-  showCustomTooltip = false;
-}
-```
+  dropdownOptions = [
+    { value: "option1", label: "Opción 1" },
+    { value: "option2", label: "Opción 2" },
+    { value: "option3", label: "Opción 3" },
+  ];
+  selectedOption = "option1";
 
-### 10. Tooltip Responsive
-
-```html
-<div class="tooltip-trigger" (mouseenter)="showResponsiveTooltip = true" (mouseleave)="showResponsiveTooltip = false">
-  <span>Tooltip responsive</span>
-  <openiis-tooltip text="Tooltip que se adapta al dispositivo" [position]="getResponsivePosition()" variant="default" [visible]="showResponsiveTooltip"> </openiis-tooltip>
-</div>
-```
-
-```typescript
-export class MyComponent {
-  showResponsiveTooltip = false;
-
-  getResponsivePosition(): "top" | "bottom" | "left" | "right" {
-    // Cambia posición según el tamaño de pantalla
-    if (window.innerWidth < 768) {
-      return "bottom"; // En móviles, mostrar abajo
-    }
-    return "top"; // En desktop, mostrar arriba
+  onSelectionChange(value: string) {
+    console.log("Opción seleccionada:", value);
   }
 }
 ```
