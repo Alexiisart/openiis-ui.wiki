@@ -1,247 +1,408 @@
-# Openiis Tabs Component
+# Tabs
 
-El `OpeniisTabsComponent` permite organizar y mostrar contenido en pestañas interactivas, proporcionando una interfaz de usuario clara y fácil de navegar para alternar entre diferentes secciones de contenido.
+Componente de pestañas elegante y reutilizable con múltiples variantes, tamaños y soporte para iconos, badges y tooltips.
 
-## Características
-
-- ✅ **4 variantes visuales**: line, pills, cards, buttons
-- ✅ **3 tamaños**: sm, md, lg
-- ✅ **Navegación scrolleable**: Para cuando hay muchas pestañas
-- ✅ **Badges**: Para mostrar notificaciones en pestañas
-- ✅ **Iconos**: Soporte para Material Icons
-- ✅ **Estados**: Active, disabled
-- ✅ **Accesibilidad**: ARIA completo, navegación por teclado
-- ✅ **Content Projection**: Contenido flexible con ng-content
-- ✅ **Responsive**: Adaptable a diferentes dispositivos
-
-## Importación
+## 📦 Instalación
 
 ```typescript
-import { OpeniisTabsComponent } from "./components/tabs/tabs.component";
+import { OpeniisTabsComponent } from 'openiis-ui';
+
+@Component({
+  imports: [OpeniisTabsComponent],
+})
 ```
 
-## Uso Básico
+## ⚙️ Properties
+
+| Property    | Tipo          | Default  | Descripción                 |
+| ----------- | ------------- | -------- | --------------------------- |
+| `variant`   | `TabsVariant` | `'line'` | Variante visual de las tabs |
+| `size`      | `TabsSize`    | `'md'`   | Tamaño de las tabs          |
+| `tabs`      | `TabItem[]`   | `[]`     | Array de tabs a mostrar     |
+| `activeTab` | `string`      | `''`     | ID de la tab activa         |
+
+## 📡 Events
+
+| Event       | Tipo     | Descripción                  |
+| ----------- | -------- | ---------------------------- |
+| `tabChange` | `string` | Emitido cuando cambia la tab |
+
+## 📏 Tamaños
+
+| Tamaño | Padding | Font-size | Uso               |
+| ------ | ------- | --------- | ----------------- |
+| `sm`   | 8px     | 12px      | Compacto          |
+| `md`   | 12px    | 14px      | Mediano (default) |
+| `lg`   | 16px    | 16px      | Grande            |
+
+## 🎨 Variantes
+
+| Variante  | Descripción              | Uso                   |
+| --------- | ------------------------ | --------------------- |
+| `line`    | Línea inferior (default) | Navegación general    |
+| `pills`   | Píldoras redondeadas     | Categorías            |
+| `cards`   | Tarjetas con bordes      | Secciones principales |
+| `buttons` | Botones conectados       | Acciones relacionadas |
+
+## 💡 Ejemplos Prácticos
+
+### 1. Tabs Básicas
 
 ```html
-<openiis-tabs [tabs]="tabItems" (tabChange)="onTabChange($event)">
-  <div slot="tab1">
-    <h3>Contenido de la Pestaña 1</h3>
-    <p>Este es el contenido de la primera pestaña.</p>
+<openiis-tabs [tabs]="basicTabs" [activeTab]="activeTab" (tabChange)="onTabChange($event)">
+  <div slot="tab-content-general">
+    <h3>Contenido General</h3>
+    <p>Este es el contenido de la pestaña general.</p>
   </div>
-
-  <div slot="tab2">
-    <h3>Contenido de la Pestaña 2</h3>
-    <p>Este es el contenido de la segunda pestaña.</p>
+  <div slot="tab-content-perfil">
+    <h3>Perfil</h3>
+    <p>Información del perfil del usuario.</p>
   </div>
-
-  <div slot="tab3">
-    <h3>Contenido de la Pestaña 3</h3>
-    <p>Este es el contenido de la tercera pestaña.</p>
+  <div slot="tab-content-notificaciones">
+    <h3>Notificaciones</h3>
+    <p>Lista de notificaciones.</p>
   </div>
 </openiis-tabs>
 ```
 
 ```typescript
 export class MyComponent {
-  tabItems: TabItem[] = [
-    { id: "tab1", label: "Pestaña 1", active: true },
-    { id: "tab2", label: "Pestaña 2" },
-    { id: "tab3", label: "Pestaña 3" },
+  activeTab = "general";
+  basicTabs: any[] = [
+    { id: "general", label: "General", active: true },
+    { id: "perfil", label: "Perfil" },
+    { id: "notificaciones", label: "Notificaciones" },
   ];
 
-  onTabChange(tabId: string) {
-    console.log("Tab changed:", tabId);
+  onTabChange(tabId: any) {
+    this.activeTab = tabId;
+    console.log("Tab changed to:", tabId);
   }
 }
 ```
 
-## Propiedades
-
-| Propiedad | Tipo          | Valor por defecto | Descripción                     |
-| --------- | ------------- | ----------------- | ------------------------------- |
-| `variant` | `TabsVariant` | `'line'`          | Variante visual de las pestañas |
-| `size`    | `TabsSize`    | `'md'`            | Tamaño de las pestañas          |
-| `tabs`    | `TabItem[]`   | `[]`              | Lista de pestañas               |
-
-## Eventos
-
-| Evento      | Tipo                   | Descripción                              |
-| ----------- | ---------------------- | ---------------------------------------- |
-| `tabChange` | `EventEmitter<string>` | Se emite cuando cambia la pestaña activa |
-
-## Interfaces
-
-### TabItem
-
-```typescript
-interface TabItem {
-  id: string; // Identificador único
-  label: string; // Texto a mostrar
-  active?: boolean; // Si está activa
-  disabled?: boolean; // Si está deshabilitada
-  icon?: string; // Material Icon name
-  badge?: string | number; // Badge de notificación
-  tooltip?: string; // Tooltip de la pestaña
-}
-```
-
-## Tipos
-
-```typescript
-type TabsVariant = "line" | "pills" | "cards" | "buttons";
-type TabsSize = "sm" | "md" | "lg";
-```
-
-## Ejemplos de Uso
-
-### Variantes Visuales
+### 2. Tabs con Iconos
 
 ```html
-<!-- Line (por defecto) -->
-<openiis-tabs [tabs]="tabs" variant="line"></openiis-tabs>
-
-<!-- Pills -->
-<openiis-tabs [tabs]="tabs" variant="pills"></openiis-tabs>
-
-<!-- Cards -->
-<openiis-tabs [tabs]="tabs" variant="cards"></openiis-tabs>
-
-<!-- Buttons -->
-<openiis-tabs [tabs]="tabs" variant="buttons"></openiis-tabs>
-```
-
-### Tamaños
-
-```html
-<!-- Pequeño -->
-<openiis-tabs [tabs]="tabs" size="sm"></openiis-tabs>
-
-<!-- Mediano (por defecto) -->
-<openiis-tabs [tabs]="tabs" size="md"></openiis-tabs>
-
-<!-- Grande -->
-<openiis-tabs [tabs]="tabs" size="lg"></openiis-tabs>
-```
-
-### Con Iconos
-
-```typescript
-tabsWithIcons: TabItem[] = [
-  {
-    id: 'dashboard',
-    label: 'Dashboard',
-    icon: 'dashboard',
-    active: true
-  },
-  {
-    id: 'users',
-    label: 'Usuarios',
-    icon: 'people'
-  },
-  {
-    id: 'settings',
-    label: 'Configuración',
-    icon: 'settings'
-  }
-];
-```
-
-```html
-<openiis-tabs [tabs]="tabsWithIcons" (tabChange)="onTabChange($event)">
-  <!-- Contenido de las pestañas -->
+<openiis-tabs [tabs]="iconTabs" [activeTab]="activeIconTab" (tabChange)="onIconTabChange($event)">
+  <div slot="tab-content-dashboard">
+    <h3>Dashboard</h3>
+    <p>Panel principal con métricas.</p>
+  </div>
+  <div slot="tab-content-analytics">
+    <h3>Analytics</h3>
+    <p>Análisis y reportes.</p>
+  </div>
+  <div slot="tab-content-reports">
+    <h3>Reports</h3>
+    <p>Reportes detallados.</p>
+  </div>
 </openiis-tabs>
 ```
 
-### Con Badges
-
 ```typescript
-tabsWithBadges: TabItem[] = [
-  {
-    id: 'inbox',
-    label: 'Bandeja',
-    badge: 5,
-    active: true
-  },
-  {
-    id: 'sent',
-    label: 'Enviados',
-    badge: 'New'
-  },
-  {
-    id: 'draft',
-    label: 'Borradores',
-    badge: 3
+export class MyComponent {
+  activeIconTab = "dashboard";
+  iconTabs: any[] = [
+    { id: "dashboard", label: "Dashboard", icon: "dashboard", active: true },
+    { id: "analytics", label: "Analytics", icon: "analytics" },
+    { id: "reports", label: "Reports", icon: "assessment" },
+  ];
+
+  onIconTabChange(tabId: any) {
+    this.activeIconTab = tabId;
   }
-];
+}
 ```
 
-### Pestañas con Estados
+### 3. Tabs con Badges
 
-```typescript
-tabsWithStates: TabItem[] = [
-  {
-    id: 'active',
-    label: 'Activa',
-    active: true
-  },
-  {
-    id: 'normal',
-    label: 'Normal'
-  },
-  {
-    id: 'disabled',
-    label: 'Deshabilitada',
-    disabled: true
-  }
-];
+```html
+<openiis-tabs [tabs]="badgeTabs" [activeTab]="activeBadgeTab" (tabChange)="onBadgeTabChange($event)">
+  <div slot="tab-content-mensajes">
+    <h3>Mensajes</h3>
+    <p>Lista de mensajes recibidos.</p>
+  </div>
+  <div slot="tab-content-alertas">
+    <h3>Alertas</h3>
+    <p>Alertas del sistema.</p>
+  </div>
+  <div slot="tab-content-tareas">
+    <h3>Tareas</h3>
+    <p>Tareas pendientes.</p>
+  </div>
+</openiis-tabs>
 ```
 
-### Con Tooltips
-
 ```typescript
-tabsWithTooltips: TabItem[] = [
-  {
-    id: 'tab1',
-    label: 'Inicio',
-    tooltip: 'Página principal',
-    active: true
-  },
-  {
-    id: 'tab2',
-    label: 'Config',
-    tooltip: 'Configuración del sistema'
+export class MyComponent {
+  activeBadgeTab = "mensajes";
+  badgeTabs: any[] = [
+    { id: "mensajes", label: "Mensajes", badge: 5, active: true },
+    { id: "alertas", label: "Alertas", badge: 2 },
+    { id: "tareas", label: "Tareas", badge: 8 },
+  ];
+
+  onBadgeTabChange(tabId: any) {
+    this.activeBadgeTab = tabId;
   }
-];
+}
 ```
 
-## Casos de Uso Comunes
+### 4. Tabs con Diferentes Variantes
 
-### Panel de Administración
+```html
+<!-- Tabs Line (default) -->
+<openiis-tabs variant="line" [tabs]="lineTabs" (tabChange)="onLineTabChange($event)">
+  <div slot="tab-content-overview">
+    <h3>Overview</h3>
+    <p>Vista general del sistema.</p>
+  </div>
+  <div slot="tab-content-details">
+    <h3>Details</h3>
+    <p>Detalles específicos.</p>
+  </div>
+</openiis-tabs>
+
+<!-- Tabs Pills -->
+<openiis-tabs variant="pills" [tabs]="pillTabs" (tabChange)="onPillTabChange($event)">
+  <div slot="tab-content-categoria1">
+    <h3>Categoría 1</h3>
+    <p>Contenido de la categoría 1.</p>
+  </div>
+  <div slot="tab-content-categoria2">
+    <h3>Categoría 2</h3>
+    <p>Contenido de la categoría 2.</p>
+  </div>
+</openiis-tabs>
+
+<!-- Tabs Cards -->
+<openiis-tabs variant="cards" [tabs]="cardTabs" (tabChange)="onCardTabChange($event)">
+  <div slot="tab-content-seccion1">
+    <h3>Sección 1</h3>
+    <p>Contenido de la sección 1.</p>
+  </div>
+  <div slot="tab-content-seccion2">
+    <h3>Sección 2</h3>
+    <p>Contenido de la sección 2.</p>
+  </div>
+</openiis-tabs>
+
+<!-- Tabs Buttons -->
+<openiis-tabs variant="buttons" [tabs]="buttonTabs" (tabChange)="onButtonTabChange($event)">
+  <div slot="tab-content-accion1">
+    <h3>Acción 1</h3>
+    <p>Resultado de la acción 1.</p>
+  </div>
+  <div slot="tab-content-accion2">
+    <h3>Acción 2</h3>
+    <p>Resultado de la acción 2.</p>
+  </div>
+</openiis-tabs>
+```
 
 ```typescript
-@Component({
-  template: `
-    <openiis-tabs [tabs]="adminTabs" variant="line" size="md" (tabChange)="onAdminTabChange($event)">
-      <div slot="dashboard">
-        <app-dashboard></app-dashboard>
-      </div>
+export class MyComponent {
+  // Line tabs
+  lineTabs: any[] = [
+    { id: "overview", label: "Overview", active: true },
+    { id: "details", label: "Details" },
+  ];
 
-      <div slot="users">
-        <app-user-management></app-user-management>
-      </div>
+  // Pill tabs
+  pillTabs: any[] = [
+    { id: "categoria1", label: "Categoría 1", active: true },
+    { id: "categoria2", label: "Categoría 2" },
+  ];
 
-      <div slot="settings">
-        <app-settings></app-settings>
-      </div>
-    </openiis-tabs>
-  `,
-})
-export class AdminPanelComponent {
-  adminTabs: TabItem[] = [
+  // Card tabs
+  cardTabs: any[] = [
+    { id: "seccion1", label: "Sección 1", active: true },
+    { id: "seccion2", label: "Sección 2" },
+  ];
+
+  // Button tabs
+  buttonTabs: any[] = [
+    { id: "accion1", label: "Acción 1", active: true },
+    { id: "accion2", label: "Acción 2" },
+  ];
+
+  onLineTabChange(tabId: any) {
+    console.log("Line tab changed:", tabId);
+  }
+
+  onPillTabChange(tabId: any) {
+    console.log("Pill tab changed:", tabId);
+  }
+
+  onCardTabChange(tabId: any) {
+    console.log("Card tab changed:", tabId);
+  }
+
+  onButtonTabChange(tabId: any) {
+    console.log("Button tab changed:", tabId);
+  }
+}
+```
+
+### 5. Tabs con Diferentes Tamaños
+
+```html
+<openiis-tabs size="sm" [tabs]="smallTabs" (tabChange)="onSmallTabChange($event)">
+  <div slot="tab-content-compact">
+    <h3>Compact</h3>
+    <p>Contenido compacto.</p>
+  </div>
+</openiis-tabs>
+
+<openiis-tabs size="md" [tabs]="mediumTabs" (tabChange)="onMediumTabChange($event)">
+  <div slot="tab-content-medium">
+    <h3>Medium</h3>
+    <p>Contenido mediano.</p>
+  </div>
+</openiis-tabs>
+
+<openiis-tabs size="lg" [tabs]="largeTabs" (tabChange)="onLargeTabChange($event)">
+  <div slot="tab-content-large">
+    <h3>Large</h3>
+    <p>Contenido grande.</p>
+  </div>
+</openiis-tabs>
+```
+
+```typescript
+export class MyComponent {
+  smallTabs: any[] = [{ id: "compact", label: "Compact", active: true }];
+
+  mediumTabs: any[] = [{ id: "medium", label: "Medium", active: true }];
+
+  largeTabs: any[] = [{ id: "large", label: "Large", active: true }];
+
+  onSmallTabChange(tabId: any) {
+    console.log("Small tab changed:", tabId);
+  }
+
+  onMediumTabChange(tabId: any) {
+    console.log("Medium tab changed:", tabId);
+  }
+
+  onLargeTabChange(tabId: any) {
+    console.log("Large tab changed:", tabId);
+  }
+}
+```
+
+### 6. Tabs con Tooltips
+
+```html
+<openiis-tabs [tabs]="tooltipTabs" (tabChange)="onTooltipTabChange($event)">
+  <div slot="tab-content-edit">
+    <h3>Editar</h3>
+    <p>Modificar información.</p>
+  </div>
+  <div slot="tab-content-preview">
+    <h3>Vista Previa</h3>
+    <p>Ver antes de publicar.</p>
+  </div>
+  <div slot="tab-content-publish">
+    <h3>Publicar</h3>
+    <p>Hacer público el contenido.</p>
+  </div>
+</openiis-tabs>
+```
+
+```typescript
+export class MyComponent {
+  tooltipTabs: any[] = [
+    {
+      id: "edit",
+      label: "Editar",
+      tooltip: "Modificar la información del elemento",
+      active: true,
+    },
+    {
+      id: "preview",
+      label: "Vista Previa",
+      tooltip: "Ver cómo se verá antes de publicar",
+    },
+    {
+      id: "publish",
+      label: "Publicar",
+      tooltip: "Hacer público el contenido",
+    },
+  ];
+
+  onTooltipTabChange(tabId: any) {
+    console.log("Tooltip tab changed:", tabId);
+  }
+}
+```
+
+### 7. Tabs con Estados Deshabilitados
+
+```html
+<openiis-tabs [tabs]="disabledTabs" (tabChange)="onDisabledTabChange($event)">
+  <div slot="tab-content-active">
+    <h3>Activo</h3>
+    <p>Contenido activo disponible.</p>
+  </div>
+  <div slot="tab-content-pending">
+    <h3>Pendiente</h3>
+    <p>Contenido en proceso.</p>
+  </div>
+  <div slot="tab-content-disabled">
+    <h3>Deshabilitado</h3>
+    <p>Contenido no disponible.</p>
+  </div>
+</openiis-tabs>
+```
+
+```typescript
+export class MyComponent {
+  disabledTabs: any[] = [
+    { id: "active", label: "Activo", active: true },
+    { id: "pending", label: "Pendiente", disabled: true },
+    { id: "disabled", label: "Deshabilitado", disabled: true },
+  ];
+
+  onDisabledTabChange(tabId: any) {
+    console.log("Disabled tab changed:", tabId);
+  }
+}
+```
+
+### 8. Tabs Complejas con Todo
+
+```html
+<openiis-tabs variant="cards" size="lg" [tabs]="complexTabs" (tabChange)="onComplexTabChange($event)">
+  <div slot="tab-content-dashboard">
+    <h3>Dashboard</h3>
+    <p>Panel principal con métricas y gráficos.</p>
+  </div>
+  <div slot="tab-content-users">
+    <h3>Usuarios</h3>
+    <p>Gestión de usuarios del sistema.</p>
+  </div>
+  <div slot="tab-content-settings">
+    <h3>Configuración</h3>
+    <p>Ajustes del sistema.</p>
+  </div>
+  <div slot="tab-content-reports">
+    <h3>Reportes</h3>
+    <p>Reportes y análisis.</p>
+  </div>
+</openiis-tabs>
+```
+
+```typescript
+export class MyComponent {
+  complexTabs: any[] = [
     {
       id: "dashboard",
       label: "Dashboard",
       icon: "dashboard",
+      badge: 3,
+      tooltip: "Panel principal del sistema",
       active: true,
     },
     {
@@ -249,201 +410,129 @@ export class AdminPanelComponent {
       label: "Usuarios",
       icon: "people",
       badge: 12,
+      tooltip: "Gestionar usuarios",
     },
     {
       id: "settings",
       label: "Configuración",
       icon: "settings",
+      tooltip: "Ajustes del sistema",
+    },
+    {
+      id: "reports",
+      label: "Reportes",
+      icon: "assessment",
+      badge: 5,
+      tooltip: "Ver reportes y análisis",
     },
   ];
 
-  onAdminTabChange(tabId: string) {
-    switch (tabId) {
-      case "dashboard":
-        this.loadDashboardData();
-        break;
-      case "users":
-        this.loadUserData();
-        break;
-      case "settings":
-        this.loadSettings();
-        break;
-    }
+  onComplexTabChange(tabId: any) {
+    console.log("Complex tab changed:", tabId);
   }
 }
 ```
 
-### Perfil de Usuario
+## 🏗️ Interfaces
 
 ```typescript
-@Component({
-  template: `
-    <openiis-tabs [tabs]="profileTabs" variant="pills" size="lg" (tabChange)="onProfileTabChange($event)">
-      <div slot="profile">
-        <app-profile-info [user]="currentUser"></app-profile-info>
-      </div>
-
-      <div slot="security">
-        <app-security-settings [user]="currentUser"></app-security-settings>
-      </div>
-
-      <div slot="notifications">
-        <app-notification-settings [user]="currentUser"></app-notification-settings>
-      </div>
-    </openiis-tabs>
-  `,
-})
-export class UserProfileComponent {
-  profileTabs: TabItem[] = [
-    {
-      id: "profile",
-      label: "Perfil",
-      icon: "person",
-      active: true,
-    },
-    {
-      id: "security",
-      label: "Seguridad",
-      icon: "security",
-    },
-    {
-      id: "notifications",
-      label: "Notificaciones",
-      icon: "notifications",
-      badge: 3,
-    },
-  ];
-
-  onProfileTabChange(tabId: string) {
-    this.analytics.track("profile_tab_viewed", { tab: tabId });
-  }
+interface TabItem {
+  id: string;
+  label: string;
+  active?: boolean;
+  disabled?: boolean;
+  icon?: string;
+  badge?: string | number;
+  tooltip?: string;
 }
+
+type TabsVariant = "line" | "pills" | "cards" | "buttons";
+type TabsSize = "sm" | "md" | "lg";
 ```
 
-### Detalles de Producto
+## ⚡ Comportamiento
+
+### Navegación
+
+- **Clic**: Cambia a la tab seleccionada
+- **Teclado**: Soporte para navegación por teclado
+- **Accesibilidad**: ARIA roles y atributos completos
+
+### Estados
+
+- **Activo**: Tab seleccionada actualmente
+- **Deshabilitado**: Tab no disponible
+- **Hover**: Efectos visuales al pasar el mouse
+- **Focus**: Indicador de foco para accesibilidad
+
+### Contenido
+
+- **Slots dinámicos**: Contenido se muestra/oculta automáticamente
+- **Transiciones**: Animaciones suaves entre tabs
+- **Responsive**: Se adapta a diferentes tamaños de pantalla
+
+## ✅ Características
+
+- ✅ 4 variantes visuales (line, pills, cards, buttons)
+- ✅ 3 tamaños configurables (sm, md, lg)
+- ✅ Iconos Material Icons
+- ✅ Badges numéricos
+- ✅ Tooltips informativos
+- ✅ Estados disabled
+- ✅ Navegación por teclado
+- ✅ Accesibilidad completa
+- ✅ Responsive design
+- ✅ Scroll horizontal automático
+- ✅ Contenido dinámico con slots
+
+## 🎨 Estilos Automáticos
+
+- **Variantes**: Cada variante tiene estilos únicos
+- **Estados**: Hover, active, disabled, focus
+- **Responsive**: Scroll horizontal en móviles
+- **Animaciones**: Transiciones suaves
+- **Accesibilidad**: Indicadores de foco y ARIA
+
+## 🔧 Funcionalidades Especiales
+
+### Slots de Contenido
+
+```html
+<!-- El contenido debe usar slots con el patrón: -->
+<div slot="tab-content-{tabId}">
+  <!-- Contenido de la tab -->
+</div>
+```
+
+### Navegación por Teclado
 
 ```typescript
-@Component({
-  template: `
-    <openiis-tabs [tabs]="productTabs" variant="cards" (tabChange)="onProductTabChange($event)">
-      <div slot="description">
-        <app-product-description [product]="product"></app-product-description>
-      </div>
-
-      <div slot="specifications">
-        <app-product-specs [product]="product"></app-product-specs>
-      </div>
-
-      <div slot="reviews">
-        <app-product-reviews [product]="product"></app-product-reviews>
-      </div>
-    </openiis-tabs>
-  `,
-})
-export class ProductDetailComponent {
-  productTabs: TabItem[] = [
-    {
-      id: "description",
-      label: "Descripción",
-      active: true,
-    },
-    {
-      id: "specifications",
-      label: "Especificaciones",
-    },
-    {
-      id: "reviews",
-      label: "Reseñas",
-      badge: this.product?.reviewCount || 0,
-    },
-  ];
-
-  onProductTabChange(tabId: string) {
-    if (tabId === "reviews") {
-      this.loadReviews();
-    }
-  }
-}
+// Teclas soportadas:
+// - Tab: Navegar entre tabs
+// - Enter/Space: Seleccionar tab
+// - Arrow keys: Navegar entre tabs
 ```
 
-## Navegación Scrolleable
+### Scroll Automático
 
-El componente incluye automáticamente scroll horizontal cuando hay muchas pestañas:
-
-```css
-.tabs-nav-scroll {
-  overflow-x: auto;
-  scrollbar-width: thin;
-  -webkit-overflow-scrolling: touch;
-}
+```typescript
+// En pantallas pequeñas, las tabs se pueden hacer scroll horizontal
+// Implementado automáticamente
 ```
 
-Esto permite manejar cualquier cantidad de pestañas sin romper el diseño.
+## 🚨 Solución de Problemas
 
-## Accesibilidad
+| Problema                  | Solución                                          |
+| ------------------------- | ------------------------------------------------- |
+| Tabs no responden         | Verifica que no estén `disabled`                  |
+| Contenido no se muestra   | Verifica que el slot tenga el formato correcto    |
+| Estilos no se aplican     | Verifica que el tema Openiis UI esté configurado  |
+| Scroll no funciona        | Verifica que el contenedor tenga ancho suficiente |
+| Accesibilidad no funciona | Verifica que los roles ARIA estén presentes       |
+| Iconos no aparecen        | Verifica que Material Icons esté importado        |
+| Badges no se muestran     | Verifica que el valor de `badge` sea válido       |
 
-- ✅ **Roles ARIA**: `tablist`, `tab`, `tabpanel`
-- ✅ **Propiedades ARIA**: `aria-selected`, `aria-controls`, `aria-labelledby`
-- ✅ **Navegación por teclado**: Arrow keys, Home, End
-- ✅ **Estados**: Soporte para estados disabled y active
-- ✅ **Lectores de pantalla**: Anuncios claros de cambios de estado
-- ✅ **Focus management**: Gestión correcta del foco
-- ✅ **Contraste**: Cumple con WCAG 2.1 AA
+## 🐞 Reportar Problemas
 
-## Personalización CSS
-
-```css
-.tabs {
-  /* Variables CSS personalizables */
-  --tabs-nav-bg: var(--color-background);
-  --tabs-nav-border: var(--color-border);
-  --tabs-tab-color: var(--color-text-secondary);
-  --tabs-tab-active-color: var(--color-primary-600);
-  --tabs-tab-hover-bg: var(--color-surface-hover);
-  --tabs-tab-active-bg: var(--color-primary-50);
-  --tabs-tab-padding: 12px 16px;
-  --tabs-border-radius: var(--radius-lg);
-  --tabs-content-padding: var(--space-4);
-  --tabs-transition: all 0.2s ease;
-}
-
-/* Personalización por variante */
-.tabs-line {
-  --tabs-active-border-color: var(--color-primary-500);
-  --tabs-active-border-width: 2px;
-}
-
-.tabs-pills {
-  --tabs-pill-border-radius: var(--radius-full);
-  --tabs-pill-active-bg: var(--color-primary-500);
-  --tabs-pill-active-color: white;
-}
-
-.tabs-cards {
-  --tabs-card-bg: var(--color-surface);
-  --tabs-card-border: var(--color-border);
-  --tabs-card-active-bg: var(--color-background);
-  --tabs-card-shadow: var(--shadow-sm);
-}
-```
-
-## Mejores Prácticas
-
-1. **Límite de pestañas**: No exceder 7 pestañas visibles para UX óptima
-2. **Etiquetas claras**: Usar nombres descriptivos y concisos
-3. **Contenido relevante**: Agrupar contenido relacionado lógicamente
-4. **Estados apropiados**: Usar `disabled` para pestañas no disponibles
-5. **Badges informativos**: Usar badges para indicar cantidad de elementos o estados
-6. **Responsive**: Considerar comportamiento en dispositivos móviles
-7. **Accesibilidad**: Siempre incluir tooltips para pestañas con iconos solamente
-
-## Notas de Implementación
-
-- ✅ **Standalone Component**: No requiere módulos adicionales
-- ✅ **Content Projection**: Uso de ng-content para flexibilidad
-- ✅ **Scroll automático**: Manejo inteligente de pestañas que exceden el ancho
-- ✅ **Gestión de estados**: Control automático de pestañas activas
-- ✅ **Optimizado**: Detección de cambios eficiente
-- ✅ **Responsive**: Adaptación automática a diferentes tamaños
-- ✅ **Marcado semántico**: HTML semánticamente correcto para SEO
-- ✅ **Event handling**: Gestión segura de eventos y cambios de estado
+Si encuentras algún problema en la lógica del componente, por favor
+[🐞Reportalo](https://github.com/Alexiisart/openiis-ui/issues/new)
