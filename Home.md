@@ -40,22 +40,6 @@ Tema vibrante y colorido para interfaces más llamativas.
 
 ### 4. **Custom**
 
-## 🎨 Temas Disponibles
-
-### 1. **Classic** (Por defecto)
-
-Tema clásico y elegante con colores equilibrados.
-
-### 2. **Neutral**
-
-Tema minimalista con colores neutros y sobrios.
-
-### 3. **Vivid**
-
-Tema vibrante y colorido para interfaces más llamativas.
-
-### 4. **Custom**
-
 ¡Tema completamente personalizable! Puedes definir tus propios colores en la carpeta `styles` utilizando las siguientes variables:
 
 - `--custom-primary-500`: Color principal
