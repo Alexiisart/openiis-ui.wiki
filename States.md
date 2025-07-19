@@ -46,11 +46,7 @@ import { OpeniisEmptyStateComponent } from 'openiis-ui';
 | `outline-warning`   | Botón outline de advertencia | Advertencias suaves          |
 | `outline-danger`    | Botón outline de peligro     | Acciones destructivas suaves |
 
-## 🏗️ Interfaces
 
-```typescript
-type ButtonVariant = "primary" | "secondary" | "success" | "warning" | "danger" | "outline-primary" | "outline-secondary" | "outline-success" | "outline-warning" | "outline-danger";
-```
 
 ## 💡 Ejemplos Prácticos
 
@@ -380,7 +376,11 @@ export class MyComponent {
   }
 }
 ```
+## 🏗️ Interfaces
 
+```typescript
+type ButtonVariant = "primary" | "secondary" | "success" | "warning" | "danger" | "outline-primary" | "outline-secondary" | "outline-success" | "outline-warning" | "outline-danger";
+```
 ## ⚡ Comportamiento
 
 ### Estados
