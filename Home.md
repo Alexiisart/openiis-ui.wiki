@@ -80,20 +80,6 @@
 - [**Upload Service**](https://github.com/Alexiisart/openiis-ui/wiki/Upload-Service) - Manejo de archivos
 
 ---
-
-## 🔧 Instalación Rápida
-
-```bash
-# Instalar dependencias
-npm install
-
-# Iniciar servidor de desarrollo
-npm start
-
-# Construir para producción
-npm run build
-```
-
 ## 🎯 Uso Básico
 
 ```typescript
