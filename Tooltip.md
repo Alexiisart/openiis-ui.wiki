@@ -10,6 +10,7 @@ import { OpeniisTooltipComponent } from 'openiis-ui';
 @Component({
   imports: [OpeniisTooltipComponent],
   styles: `
+
   .tooltip-demo-container {
   display: flex;
   justify-content: center;
