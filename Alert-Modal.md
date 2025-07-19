@@ -5,7 +5,7 @@ Modal de alerta para mostrar mensajes informativos con diferentes tipos de alert
 ## 📦 Instalación
 
 ```typescript
-import { OpeniisAlertModalComponent, AlertData } from 'openiis-ui';
+import { OpeniisAlertModalComponent} from 'openiis-ui';
 
 @Component({
   imports: [OpeniisAlertModalComponent],
