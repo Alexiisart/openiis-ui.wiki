@@ -1,261 +1,481 @@
-# Uploader Component
+# Uploader
 
-## Descripción
+Componente de carga de archivos elegante y reutilizable con múltiples variantes, drag & drop, vista previa de imágenes y validaciones avanzadas.
 
-El componente `OpeniisUploaderComponent` es un **input file mejorado** que actúa como un selector de archivos avanzado con múltiples variantes visuales. **NO incluye lógica de subida a servidores** - simplemente maneja archivos de forma local para que tú decidas qué hacer con ellos.
-
-## Características
-
-- ✅ Drag & drop nativo con retroalimentación visual
-- ✅ 5 variantes diferentes (basic, image-preview, multi-file, compact, avatar)
-- ✅ Preview automático de imágenes
-- ✅ Validación de archivos (tipo, tamaño, cantidad)
-- ✅ Gestión de cola de archivos local
-- ✅ Compresión y redimensionado de imágenes
-- ✅ Soporte para múltiples tamaños (sm, md, lg, xl)
-- ✅ Accesibilidad completa (ARIA, teclado)
-- ✅ Responsive design
-- ✅ Soporte para temas (light/dark)
-
-## ¿Qué hace exactamente?
-
-Este componente es un **input type="file" mejorado**. Te permite:
-
-1. **Seleccionar archivos** con drag & drop o click
-2. **Validar archivos** automáticamente
-3. **Ver previews** de imágenes
-4. **Gestionar una cola** de archivos seleccionados
-5. **Acceder a los archivos File** originales para tu uso
-
-**NO hace subidas automáticas** - tú decides si y cómo subir los archivos a tu backend.
-
-## Uso Básico
+## 📦 Instalación
 
 ```typescript
-// En tu componente
-export class MiComponente {
-  config: UploadConfig = {
-    maxFileSize: 5, // MB
-    allowedTypes: ["image/*", ".pdf"],
-    maxFiles: 3,
-  };
+import { OpeniisUploaderComponent } from 'openiis-ui';
+
+@Component({
+  imports: [OpeniisUploaderComponent],
+})
+```
+
+## ⚙️ Properties
+
+| Property            | Tipo              | Default                  | Descripción                       |
+| ------------------- | ----------------- | ------------------------ | --------------------------------- |
+| `variant`           | `UploaderVariant` | `'basic'`                | Tipo de uploader                  |
+| `size`              | `UploaderSize`    | `'md'`                   | Tamaño del componente             |
+| `disabled`          | `boolean`         | `false`                  | Si el uploader está deshabilitado |
+| `config`            | `UploadConfig`    | `{}`                     | Configuración del uploader        |
+| `title`             | `string`          | `''`                     | Título personalizado              |
+| `description`       | `string`          | `''`                     | Descripción personalizada         |
+| `showInfo`          | `boolean`         | `true`                   | Si mostrar información adicional  |
+| `selectFile`        | `string`          | `'Seleccionar archivos'` | Texto del botón de selección      |
+| `removeTooltipFile` | `string`          | `'Eliminar archivo'`     | Tooltip para eliminar archivo     |
+| `clearAllText`      | `string`          | `'Limpiar todo'`         | Texto del botón limpiar todo      |
+
+## 📡 Events
+
+| Event          | Tipo                             | Descripción                           |
+| -------------- | -------------------------------- | ------------------------------------- |
+| `filesAdded`   | `EventEmitter<FileUploadItem[]>` | Se emite cuando se agregan archivos   |
+| `fileRemoved`  | `EventEmitter<string>`           | Se emite cuando se elimina un archivo |
+| `filesCleared` | `EventEmitter<void>`             | Se emite cuando se limpian todos      |
+
+## 🎨 Variantes
+
+| Variante        | Descripción                  | Uso                       |
+| --------------- | ---------------------------- | ------------------------- |
+| `basic`         | Uploader básico (default)    | Carga general de archivos |
+| `image-preview` | Con vista previa de imágenes | Galerías de fotos         |
+| `multi-file`    | Para múltiples archivos      | Documentos múltiples      |
+| `compact`       | Versión compacta             | Espacios reducidos        |
+| `avatar`        | Para fotos de perfil         | Avatares de usuario       |
+
+## 📏 Tamaños
+
+| Tamaño | Descripción       | Uso                    |
+| ------ | ----------------- | ---------------------- |
+| `sm`   | Pequeño           | Espacios reducidos     |
+| `md`   | Mediano (default) | Uso general            |
+| `lg`   | Grande            | Carga principal        |
+| `xl`   | Extra grande      | Áreas de carga grandes |
+
+## ⚙️ Configuración (UploadConfig)
+
+| Property             | Tipo       | Default | Descripción                     |
+| -------------------- | ---------- | ------- | ------------------------------- |
+| `maxFileSize`        | `number`   | `10`    | Tamaño máximo en MB             |
+| `allowedTypes`       | `string[]` | `['*']` | Tipos de archivo permitidos     |
+| `maxFiles`           | `number`   | `10`    | Número máximo de archivos       |
+| `enableResize`       | `boolean`  | `false` | Si habilitar redimensionamiento |
+| `compressionQuality` | `number`   | `0.8`   | Calidad de compresión (0-1)     |
+| `autoUpload`         | `boolean`  | `false` | Si subir automáticamente        |
+| `uploadUrl`          | `string`   | `''`    | URL para subir archivos         |
+
+## 🏗️ Interfaces
+
+```typescript
+type UploaderVariant = "basic" | "image-preview" | "multi-file" | "compact" | "avatar";
+type UploaderSize = "sm" | "md" | "lg" | "xl";
+
+interface UploadConfig {
+  maxFileSize?: number;
+  allowedTypes?: string[];
+  maxFiles?: number;
+  enableResize?: boolean;
+  compressionQuality?: number;
+  autoUpload?: boolean;
+  uploadUrl?: string;
+}
+
+interface FileUploadItem {
+  id: string;
+  file: File;
+  name: string;
+  size: number;
+  type: string;
+  thumbnailUrl?: string;
+  progress?: number;
+  status?: "pending" | "uploading" | "completed" | "error";
+}
+```
+
+## 💡 Ejemplos Prácticos
+
+### 1. Uploader Básico
+
+```html
+<openiis-uploader variant="basic" [config]="{ maxFileSize: 10, allowedTypes: ['*'] }" title="Cargar archivos" description="Cualquier tipo de archivo" (filesAdded)="onFilesAdded($event)"> </openiis-uploader>
+```
+
+```typescript
+export class MyComponent {
+  onFilesAdded(files: FileUploadItem[]): void {
+    console.log("Archivos agregados:", files);
+  }
+}
+```
+
+### 2. Uploader Compacto
+
+```html
+<openiis-uploader variant="compact" size="sm" [config]="{ maxFileSize: 5, maxFiles: 3 }" selectFile="Seleccionar archivos" (filesAdded)="onFilesAdded($event)"> </openiis-uploader>
+```
+
+### 3. Galería de Imágenes
+
+```html
+<openiis-uploader
+  variant="image-preview"
+  size="lg"
+  [config]="{
+    maxFileSize: 10,
+    allowedTypes: ['image/*'],
+    maxFiles: 20,
+    enableResize: true,
+    compressionQuality: 0.9
+  }"
+  title="Galería de fotos"
+  description="Múltiples archivos de imagen"
+  (filesAdded)="onImagesAdded($event)"
+>
+</openiis-uploader>
+```
+
+```typescript
+export class MyComponent {
+  onImagesAdded(files: FileUploadItem[]): void {
+    console.log("Imágenes agregadas:", files);
+  }
+}
+```
+
+### 4. Avatar de Usuario
+
+```html
+<div style="max-width: 200px; margin: 0 auto">
+  <openiis-uploader
+    variant="avatar"
+    [config]="{
+      maxFileSize: 5,
+      allowedTypes: ['image/*'],
+      maxFiles: 1
+    }"
+    (filesAdded)="onAvatarUploaded($event[0])"
+  >
+  </openiis-uploader>
+</div>
+```
+
+```typescript
+export class MyComponent {
+  onAvatarUploaded(file: FileUploadItem): void {
+    console.log("Avatar actualizado:", file);
+  }
+}
+```
+
+### 5. Documentos Oficiales
+
+```html
+<openiis-uploader
+  variant="multi-file"
+  [config]="{
+    maxFileSize: 10,
+    allowedTypes: ['application/pdf', '.doc', '.docx'],
+    maxFiles: 5
+  }"
+  title="Cargar documentos"
+  description="CV y documentos oficiales"
+  [showInfo]="true"
+  (filesAdded)="onDocumentsAdded($event)"
+>
+</openiis-uploader>
+```
+
+```typescript
+export class MyComponent {
+  onDocumentsAdded(files: FileUploadItem[]): void {
+    console.log("Documentos agregados:", files);
+  }
+}
+```
+
+### 6. Múltiples Archivos
+
+```html
+<openiis-uploader
+  variant="basic"
+  size="md"
+  [config]="{
+    maxFileSize: 5,
+    allowedTypes: ['image/*'],
+    maxFiles: 3
+  }"
+  title="Múltiples archivos"
+  description="Archivos de imagen"
+  (filesAdded)="onFilesAdded($event)"
+>
+</openiis-uploader>
+```
+
+### 7. Tamaño Pequeño
+
+```html
+<openiis-uploader variant="basic" size="sm" [config]="{ maxFileSize: 2, maxFiles: 2 }" title="Cargador de archivos pequeño" [showInfo]="false" (filesAdded)="onFilesAdded($event)"> </openiis-uploader>
+```
+
+### 8. Tamaño Extra Grande
+
+```html
+<openiis-uploader variant="basic" size="xl" [config]="{ maxFileSize: 50, maxFiles: 10 }" title="Área de carga grande" description="Múltiples archivos" (filesAdded)="onFilesAdded($event)"> </openiis-uploader>
+```
+
+### 9. Estado Deshabilitado
+
+```html
+<openiis-uploader variant="basic" size="md" [disabled]="true" title="Cargador de archivos deshabilitado" description="Archivos múltiples" (filesAdded)="onFilesAdded($event)"> </openiis-uploader>
+```
+
+### 10. CV y Documentos
+
+```html
+<openiis-uploader
+  variant="basic"
+  [config]="{
+    maxFileSize: 10,
+    allowedTypes: ['application/pdf', '.doc', '.docx'],
+    maxFiles: 3
+  }"
+  title="Carga tu CV y documentos"
+  description="Documentos oficiales"
+  (filesAdded)="onFilesAdded($event)"
+>
+</openiis-uploader>
+```
+
+### 11. Portafolio Creativo
+
+```html
+<openiis-uploader
+  variant="image-preview"
+  [config]="{
+    maxFileSize: 10,
+    allowedTypes: ['image/*'],
+    maxFiles: 20,
+    enableResize: true,
+    compressionQuality: 0.9
+  }"
+  title="Carga tu portafolio"
+  description="Galería de imágenes"
+  (filesAdded)="onGalleryUploaded($event)"
+>
+</openiis-uploader>
+```
+
+```typescript
+export class MyComponent {
+  onGalleryUploaded(files: FileUploadItem[]): void {
+    console.log("Portafolio actualizado:", files);
+  }
+}
+```
+
+### 12. Archivos Mixtos
+
+```html
+<openiis-uploader
+  variant="multi-file"
+  [config]="{
+    maxFileSize: 25,
+    allowedTypes: ['*'],
+    maxFiles: 15
+  }"
+  title="Cualquier tipo de archivo"
+  description="Archivos múltiples"
+  (filesAdded)="onFilesAdded($event)"
+>
+</openiis-uploader>
+```
+
+### 13. Uploader con Eventos Completos
+
+```html
+<openiis-uploader variant="basic" [config]="{ maxFileSize: 10, maxFiles: 5 }" title="Uploader completo" description="Con todos los eventos" (filesAdded)="onFilesAdded($event)" (fileRemoved)="onFileRemoved($event)" (filesCleared)="onFilesCleared()"> </openiis-uploader>
+```
+
+```typescript
+export class MyComponent {
+  onFilesAdded(files: FileUploadItem[]): void {
+    console.log("Archivos agregados:", files);
+  }
+
+  onFileRemoved(fileId: string): void {
+    console.log("Archivo eliminado:", fileId);
+  }
+
+  onFilesCleared(): void {
+    console.log("Todos los archivos eliminados");
+  }
+}
+```
+
+### 14. Uploader con Configuración Avanzada
+
+```html
+<openiis-uploader
+  variant="image-preview"
+  [config]="{
+    maxFileSize: 15,
+    allowedTypes: ['image/*', 'video/*'],
+    maxFiles: 10,
+    enableResize: true,
+    compressionQuality: 0.8,
+    autoUpload: true,
+    uploadUrl: '/api/upload'
+  }"
+  title="Carga multimedia"
+  description="Imágenes y videos"
+  (filesAdded)="onMediaAdded($event)"
+>
+</openiis-uploader>
+```
+
+```typescript
+export class MyComponent {
+  onMediaAdded(files: FileUploadItem[]): void {
+    console.log("Archivos multimedia agregados:", files);
+  }
+}
+```
+
+### 15. Uploader Condicional
+
+```html
+<openiis-uploader [variant]="uploaderVariant" [size]="uploaderSize" [config]="uploaderConfig" [title]="uploaderTitle" [description]="uploaderDescription" [disabled]="isUploaderDisabled" (filesAdded)="onFilesAdded($event)"> </openiis-uploader>
+```
+
+```typescript
+export class MyComponent {
+  uploaderVariant: "basic" | "image-preview" | "multi-file" | "compact" | "avatar" = "basic";
+  uploaderSize: "sm" | "md" | "lg" | "xl" = "md";
+  isUploaderDisabled = false;
+
+  get uploaderConfig(): UploadConfig {
+    return {
+      maxFileSize: 10,
+      allowedTypes: ["*"],
+      maxFiles: 5,
+    };
+  }
+
+  get uploaderTitle(): string {
+    return "Cargar archivos";
+  }
+
+  get uploaderDescription(): string {
+    return "Selecciona los archivos que deseas subir";
+  }
 
   onFilesAdded(files: FileUploadItem[]): void {
-    console.log("Archivos seleccionados:", files);
-
-    // Acceder a los archivos File originales
-    files.forEach((fileItem) => {
-      const file = fileItem.file; // File nativo de JavaScript
-      console.log(`Archivo: ${file.name}, Tamaño: ${file.size}`);
-
-      // Aquí puedes hacer lo que quieras con el archivo:
-      // - Subirlo a tu backend
-      // - Procesarlo localmente
-      // - Etc.
-    });
+    console.log("Archivos agregados:", files);
   }
 }
 ```
 
-```html
-<!-- En tu template -->
-<openiis-uploader variant="basic" [config]="config" title="Seleccionar archivos" description="Arrastra archivos aquí" (filesAdded)="onFilesAdded($event)"> </openiis-uploader>
-```
+## ⚡ Comportamiento
 
-## Variantes Disponibles
+### Estados
 
-### 1. Basic (`basic`)
+- **Habilitado**: Estado por defecto (funcional)
+- **Deshabilitado**: Cuando `disabled` es `true`
+- **Drag Over**: Cuando se arrastra archivos sobre el área
+- **Cargando**: Durante el proceso de carga
 
-Uploader estándar con drag & drop y lista de archivos.
+### Interacciones
 
-```html
-<openiis-uploader variant="basic" [config]="config"> </openiis-uploader>
-```
+- **Click**: Abre el selector de archivos
+- **Drag & Drop**: Arrastrar archivos al área
+- **Validación**: Verifica tipo, tamaño y cantidad
+- **Vista previa**: Para imágenes y avatares
 
-### 2. Image Preview (`image-preview`)
+### Responsive
 
-Vista de galería para imágenes con thumbnails.
+- **Móvil**: Adaptación automática en pantallas pequeñas
+- **Desktop**: Diseño optimizado para pantallas grandes
+- **Accesibilidad**: Soporte completo para lectores
 
-```html
-<openiis-uploader variant="image-preview" [config]="imageConfig" title="Galería de imágenes"> </openiis-uploader>
-```
+## ✅ Características
 
-### 3. Multi-file (`multi-file`)
+- ✅ 5 variantes diferentes (basic, image-preview, multi-file, compact, avatar)
+- ✅ 4 tamaños predefinidos (sm, md, lg, xl)
+- ✅ Drag & drop nativo
+- ✅ Vista previa de imágenes
+- ✅ Validación de archivos
+- ✅ Configuración avanzada
+- ✅ Eventos completos
+- ✅ Estados deshabilitados
+- ✅ Responsive design
+- ✅ Accesibilidad completa
+- ✅ Integración con Upload service
+- ✅ Compresión de imágenes
+- ✅ Redimensionamiento automático
+- ✅ Tipos de archivo personalizables
+- ✅ Límites de tamaño y cantidad
+- ✅ Tooltips informativos
 
-Optimizado para múltiples archivos de diferentes tipos.
+## 🎨 Estilos Automáticos
 
-```html
-<openiis-uploader variant="multi-file" [config]="multiConfig"> </openiis-uploader>
-```
+- **Variantes**: Cada variante tiene diseño único
+- **Tamaños**: Escalado proporcional automático
+- **Drag & Drop**: Indicadores visuales de estado
+- **Responsive**: Adaptación automática en móviles
+- **Accesibilidad**: Indicadores de estado y ARIA
 
-### 4. Compact (`compact`)
+## 🔧 Funcionalidades Especiales
 
-Versión compacta para espacios reducidos.
-
-```html
-<openiis-uploader variant="compact" size="sm" [config]="compactConfig"> </openiis-uploader>
-```
-
-### 5. Avatar (`avatar`)
-
-Circular, para una sola imagen (fotos de perfil).
-
-```html
-<openiis-uploader variant="avatar" [config]="avatarConfig"> </openiis-uploader>
-```
-
-## Configuración (UploadConfig)
-
-```typescript
-interface UploadConfig {
-  maxFileSize?: number; // Tamaño máximo en MB (default: 10)
-  allowedTypes?: string[]; // Tipos permitidos (default: ['*'])
-  maxFiles?: number; // Máximo número de archivos (default: 5)
-  compressionQuality?: number; // Calidad de compresión 0-1 (default: 0.8)
-  enableResize?: boolean; // Habilitar redimensionado (default: false)
-  maxWidth?: number; // Ancho máximo en px (default: 1920)
-  maxHeight?: number; // Alto máximo en px (default: 1080)
-}
-```
-
-### Ejemplos de configuración:
+### Drag & Drop
 
 ```typescript
-// Solo imágenes
-const imageConfig: UploadConfig = {
-  maxFileSize: 5,
-  allowedTypes: ["image/*"],
-  maxFiles: 10,
+// Arrastrar archivos al área
+// El componente maneja automáticamente el drag & drop
+```
+
+### Vista Previa
+
+```typescript
+// Vista previa automática para imágenes
+variant = "image-preview";
+```
+
+### Validación Avanzada
+
+```typescript
+// Configuración de validación
+[config]="{
+  maxFileSize: 10,
+  allowedTypes: ['image/*'],
+  maxFiles: 5
+}"
+```
+
+### Compresión
+
+```typescript
+// Compresión automática de imágenes
+[config]="{
   enableResize: true,
-  compressionQuality: 0.8,
-};
-
-// Documentos de oficina
-const documentConfig: UploadConfig = {
-  maxFileSize: 20,
-  allowedTypes: [".pdf", ".doc", ".docx", ".xls", ".xlsx"],
-  maxFiles: 5,
-};
-
-// Avatar
-const avatarConfig: UploadConfig = {
-  maxFileSize: 2,
-  allowedTypes: ["image/jpeg", "image/png"],
-  maxFiles: 1,
-  enableResize: true,
-  maxWidth: 400,
-  maxHeight: 400,
-};
+  compressionQuality: 0.8
+}"
 ```
 
-## Propiedades del Componente
+## 🚨 Solución de Problemas
 
-| Propiedad     | Tipo              | Default   | Descripción                  |
-| ------------- | ----------------- | --------- | ---------------------------- |
-| `variant`     | `UploaderVariant` | `'basic'` | Tipo de uploader             |
-| `size`        | `UploaderSize`    | `'md'`    | Tamaño del componente        |
-| `disabled`    | `boolean`         | `false`   | Estado deshabilitado         |
-| `config`      | `UploadConfig`    | `{}`      | Configuración de validación  |
-| `title`       | `string`          | `''`      | Título del uploader          |
-| `description` | `string`          | `''`      | Descripción del uploader     |
-| `showInfo`    | `boolean`         | `true`    | Mostrar información de ayuda |
+| Problema                  | Solución                                                  |
+| ------------------------- | --------------------------------------------------------- |
+| Archivos no se cargan     | Verifica que `config` esté configurado correctamente      |
+| Drag & drop no funciona   | Verifica que `disabled` no esté en `true`                 |
+| Vista previa no aparece   | Verifica que `variant` sea `image-preview`                |
+| Validación falla          | Verifica `maxFileSize`, `allowedTypes` y `maxFiles`       |
+| Eventos no se emiten      | Verifica que los métodos estén definidos en el componente |
+| Responsive no funciona    | Verifica que el CSS responsive esté cargado               |
+| Accesibilidad no funciona | Verifica que los tooltips estén configurados              |
 
-## Eventos
+## 🐞 Reportar Problemas
 
-| Evento         | Tipo               | Descripción                                |
-| -------------- | ------------------ | ------------------------------------------ |
-| `filesAdded`   | `FileUploadItem[]` | Se emite cuando se agregan archivos        |
-| `fileRemoved`  | `string`           | Se emite cuando se elimina un archivo (ID) |
-| `filesCleared` | `void`             | Se emite cuando se limpia la cola          |
-
-## Métodos del Servicio
-
-El `OpeniisUploadService` proporciona métodos para gestionar archivos:
-
-```typescript
-// Inyectar el servicio
-constructor(private uploadService: OpeniisUploadService) {}
-
-// Métodos útiles
-this.uploadService.getCurrentQueue()        // Obtener cola actual
-this.uploadService.clearQueue()            // Limpiar cola
-this.uploadService.removeFile(id)          // Eliminar archivo específico
-this.uploadService.getFile(id)             // Obtener File por ID
-this.uploadService.getAllFiles()           // Obtener todos los archivos
-this.uploadService.compressImage(file)     // Comprimir imagen
-```
-
-## Gestión de Estado
-
-```typescript
-// Suscribirse a cambios en la cola
-this.uploadService.uploadQueue.subscribe((files) => {
-  console.log("Files in queue:", files);
-});
-
-// Validar archivo manualmente
-const validation = this.uploadService.validateFile(file, {
-  maxFileSize: 5,
-  allowedTypes: ["image/*"],
-});
-```
-
-## Ejemplo Completo: Subir a tu Backend
-
-```typescript
-export class MiComponente {
-  constructor(private uploadService: OpeniisUploadService, private http: HttpClient) {}
-
-  async onFilesAdded(files: FileUploadItem[]): Promise<void> {
-    for (const fileItem of files) {
-      try {
-        // Crear FormData con el archivo
-        const formData = new FormData();
-        formData.append("file", fileItem.file);
-
-        // Subir a tu backend
-        const response = await this.http.post("/api/upload", formData).toPromise();
-
-        console.log("Archivo subido:", response);
-
-        // Eliminar de la cola local si quieres
-        this.uploadService.removeFile(fileItem.id);
-      } catch (error) {
-        console.error("Error subiendo archivo:", error);
-      }
-    }
-  }
-
-  // Botón para subir todos los archivos pendientes
-  subirTodos(): void {
-    const archivos = this.uploadService.getAllFiles();
-    archivos.forEach((item) => {
-      // Tu lógica de subida aquí
-      this.subirArchivo(item.file);
-    });
-  }
-}
-```
-
-## Estilos CSS
-
-El componente usa clases CSS modulares:
-
-- `.openiis-uploader` - Contenedor principal
-- `.variant-{variant}` - Clases por variante
-- `.size-{size}` - Clases por tamaño
-- `.disabled` - Estado deshabilitado
-
-## Dependencias
-
-- `OpeniisButtonComponent`
-- `OpeniisUploadService`
-
-## Notas
-
-- El componente maneja **solo archivos locales**
-- **No incluye lógica de subida** a servidores
-- Es tu responsabilidad implementar la subida a tu backend
-- Los archivos File originales están disponibles en `fileItem.file`
-- Las imágenes se comprimen automáticamente si está habilitado
-- Soporte completo para accesibilidad y responsive design
+Si encuentras algún problema en la lógica del componente, por favor
+[🐞Reportalo](https://github.com/Alexiisart/openiis-ui/issues/new)
