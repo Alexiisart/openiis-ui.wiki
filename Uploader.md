@@ -5,7 +5,7 @@ Componente de carga de archivos elegante y reutilizable con múltiples variantes
 ## 📦 Instalación
 
 ```typescript
-import { OpeniisUploaderComponent } from 'openiis-ui';
+import {FileUploadItem, OpeniisUploaderComponent, UploadConfig,} from 'openiis-ui';
 
 @Component({
   imports: [OpeniisUploaderComponent],
