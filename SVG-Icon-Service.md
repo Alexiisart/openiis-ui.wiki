@@ -13,8 +13,8 @@ Servicio para cargar y personalizar iconos SVG con estilos dinámicos.
 ## Instalación
 
 ```typescript
-import { SvgIconService } from '@openiis/ui';
-import { SvgIconDirective, EasyIconDirective } from '@openiis/ui';
+import { SvgIconService } from 'openiis-ui';
+import { SvgIconDirective, EasyIconDirective } from 'openiis-ui';
 
 @Component({
   imports: [SvgIconDirective, EasyIconDirective],
