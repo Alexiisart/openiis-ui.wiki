@@ -63,8 +63,8 @@ import { OpeniisUploaderComponent } from 'openiis-ui';
 | `maxFiles`           | `number`   | `10`    | Número máximo de archivos       |
 | `enableResize`       | `boolean`  | `false` | Si habilitar redimensionamiento |
 | `compressionQuality` | `number`   | `0.8`   | Calidad de compresión (0-1)     |
-| `autoUpload`         | `boolean`  | `false` | Si subir automáticamente        |
-| `uploadUrl`          | `string`   | `''`    | URL para subir archivos         |
+| `maxWidth`           | `number`   | `1920`  | Ancho máximo en píxeles         |
+| `maxHeight`          | `number`   | `1080`  | Alto máximo en píxeles          |
 
 ## 🏗️ Interfaces
 
@@ -78,8 +78,8 @@ interface UploadConfig {
   maxFiles?: number;
   enableResize?: boolean;
   compressionQuality?: number;
-  autoUpload?: boolean;
-  uploadUrl?: string;
+  maxWidth?: number;
+  maxHeight?: number;
 }
 
 interface FileUploadItem {
@@ -96,51 +96,60 @@ interface FileUploadItem {
 
 ## 💡 Ejemplos Prácticos
 
-### 1. Uploader Básico
+### 1. Cargador de Archivos Básico
 
 ```html
-<openiis-uploader variant="basic" [config]="{ maxFileSize: 10, allowedTypes: ['*'] }" title="Cargar archivos" description="Cualquier tipo de archivo" (filesAdded)="onFilesAdded($event)"> </openiis-uploader>
+<openiis-uploader variant="basic" [config]="basicUploadConfig" title="Cargar archivos" description="Cualquier tipo de archivo" selectFile="Seleccionar archivos" removeTooltipFile="Eliminar archivo" clearAllText="Limpiar todo" (filesAdded)="onFilesAdded($event)"> </openiis-uploader>
 ```
 
 ```typescript
 export class MyComponent {
+  basicUploadConfig: UploadConfig = {
+    maxFileSize: 10,
+    allowedTypes: ["image/*", "application/pdf", ".doc", ".docx"],
+    maxFiles: 5,
+  };
+
   onFilesAdded(files: FileUploadItem[]): void {
     console.log("Archivos agregados:", files);
+    files.forEach((fileItem) => {
+      console.log(`Archivo: ${fileItem.name}, Tamaño: ${fileItem.size} bytes`);
+    });
   }
 }
 ```
 
-### 2. Uploader Compacto
+### 2. Cargador de Archivos Compacto
 
 ```html
-<openiis-uploader variant="compact" size="sm" [config]="{ maxFileSize: 5, maxFiles: 3 }" selectFile="Seleccionar archivos" (filesAdded)="onFilesAdded($event)"> </openiis-uploader>
+<openiis-uploader variant="compact" size="sm" [config]="compactUploadConfig" selectFile="Seleccionar archivos" removeTooltipFile="Eliminar archivo" clearAllText="Limpiar todo" (filesAdded)="onFilesAdded($event)"> </openiis-uploader>
+```
+
+```typescript
+export class MyComponent {
+  compactUploadConfig: UploadConfig = {
+    maxFileSize: 5,
+    allowedTypes: ["*"],
+    maxFiles: 3,
+  };
+}
 ```
 
 ### 3. Galería de Imágenes
 
 ```html
-<openiis-uploader
-  variant="image-preview"
-  size="lg"
-  [config]="{
-    maxFileSize: 10,
-    allowedTypes: ['image/*'],
-    maxFiles: 20,
-    enableResize: true,
-    compressionQuality: 0.9
-  }"
-  title="Galería de fotos"
-  description="Múltiples archivos de imagen"
-  (filesAdded)="onImagesAdded($event)"
->
-</openiis-uploader>
+<openiis-uploader variant="image-preview" size="lg" [config]="imageUploadConfig" title="Galería de fotos" description="Múltiples archivos" selectFile="Seleccionar archivos" removeTooltipFile="Eliminar archivo" clearAllText="Limpiar todo" (filesAdded)="onFilesAdded($event)"> </openiis-uploader>
 ```
 
 ```typescript
 export class MyComponent {
-  onImagesAdded(files: FileUploadItem[]): void {
-    console.log("Imágenes agregadas:", files);
-  }
+  imageUploadConfig: UploadConfig = {
+    maxFileSize: 5,
+    allowedTypes: ["image/*"],
+    maxFiles: 10,
+    enableResize: true,
+    compressionQuality: 0.8,
+  };
 }
 ```
 
@@ -148,23 +157,23 @@ export class MyComponent {
 
 ```html
 <div style="max-width: 200px; margin: 0 auto">
-  <openiis-uploader
-    variant="avatar"
-    [config]="{
-      maxFileSize: 5,
-      allowedTypes: ['image/*'],
-      maxFiles: 1
-    }"
-    (filesAdded)="onAvatarUploaded($event[0])"
-  >
-  </openiis-uploader>
+  <openiis-uploader variant="avatar" [config]="avatarUploadConfig" selectFile="Seleccionar archivos" removeTooltipFile="Eliminar archivo" clearAllText="Limpiar todo" (filesAdded)="onAvatarUploaded($event[0])"> </openiis-uploader>
 </div>
 ```
 
 ```typescript
 export class MyComponent {
+  avatarUploadConfig: UploadConfig = {
+    maxFileSize: 2,
+    allowedTypes: ["image/jpeg", "image/png"],
+    maxFiles: 1,
+    enableResize: true,
+    maxWidth: 400,
+    maxHeight: 400,
+  };
+
   onAvatarUploaded(file: FileUploadItem): void {
-    console.log("Avatar actualizado:", file);
+    console.log("Avatar seleccionado:", file);
   }
 }
 ```
@@ -172,30 +181,24 @@ export class MyComponent {
 ### 5. Documentos Oficiales
 
 ```html
-<openiis-uploader
-  variant="multi-file"
-  [config]="{
-    maxFileSize: 10,
-    allowedTypes: ['application/pdf', '.doc', '.docx'],
-    maxFiles: 5
-  }"
-  title="Cargar documentos"
-  description="CV y documentos oficiales"
-  [showInfo]="true"
-  (filesAdded)="onDocumentsAdded($event)"
->
-</openiis-uploader>
+<openiis-uploader variant="multi-file" [config]="documentUploadConfig" title="Cargar documentos" description="Currículum y documentos" selectFile="Seleccionar archivos" removeTooltipFile="Eliminar archivo" clearAllText="Limpiar todo" [showInfo]="true" (filesAdded)="onDocumentsAdded($event)"> </openiis-uploader>
 ```
 
 ```typescript
 export class MyComponent {
+  documentUploadConfig: UploadConfig = {
+    maxFileSize: 20,
+    allowedTypes: ["application/pdf", ".doc", ".docx", ".xls", ".xlsx", ".ppt", ".pptx"],
+    maxFiles: 5,
+  };
+
   onDocumentsAdded(files: FileUploadItem[]): void {
     console.log("Documentos agregados:", files);
   }
 }
 ```
 
-### 6. Múltiples Archivos
+### 6. Archivos Múltiples
 
 ```html
 <openiis-uploader
@@ -204,10 +207,13 @@ export class MyComponent {
   [config]="{
     maxFileSize: 5,
     allowedTypes: ['image/*'],
-    maxFiles: 3
+    maxFiles: 3,
   }"
   title="Múltiples archivos"
-  description="Archivos de imagen"
+  description="Archivos múltiples"
+  selectFile="Seleccionar archivos"
+  removeTooltipFile="Eliminar archivo"
+  clearAllText="Limpiar todo"
   (filesAdded)="onFilesAdded($event)"
 >
 </openiis-uploader>
@@ -216,22 +222,48 @@ export class MyComponent {
 ### 7. Tamaño Pequeño
 
 ```html
-<openiis-uploader variant="basic" size="sm" [config]="{ maxFileSize: 2, maxFiles: 2 }" title="Cargador de archivos pequeño" [showInfo]="false" (filesAdded)="onFilesAdded($event)"> </openiis-uploader>
+<openiis-uploader
+  variant="basic"
+  size="sm"
+  [config]="{
+    maxFileSize: 2,
+    maxFiles: 2,
+  }"
+  title="Cargador de archivos pequeño"
+  selectFile="Seleccionar archivos"
+  removeTooltipFile="Eliminar archivo"
+  clearAllText="Limpiar todo"
+  [showInfo]="false"
+>
+</openiis-uploader>
 ```
 
 ### 8. Tamaño Extra Grande
 
 ```html
-<openiis-uploader variant="basic" size="xl" [config]="{ maxFileSize: 50, maxFiles: 10 }" title="Área de carga grande" description="Múltiples archivos" (filesAdded)="onFilesAdded($event)"> </openiis-uploader>
+<openiis-uploader
+  variant="basic"
+  size="xl"
+  [config]="{
+    maxFileSize: 50,
+    maxFiles: 10,
+  }"
+  title="Área de carga grande"
+  description="Múltiples archivos"
+  selectFile="Seleccionar archivos"
+  removeTooltipFile="Eliminar archivo"
+  clearAllText="Limpiar todo"
+>
+</openiis-uploader>
 ```
 
 ### 9. Estado Deshabilitado
 
 ```html
-<openiis-uploader variant="basic" size="md" [disabled]="true" title="Cargador de archivos deshabilitado" description="Archivos múltiples" (filesAdded)="onFilesAdded($event)"> </openiis-uploader>
+<openiis-uploader variant="basic" size="md" [disabled]="true" title="Cargador de archivos deshabilitado" description="Archivos múltiples" selectFile="Seleccionar archivos" removeTooltipFile="Eliminar archivo" clearAllText="Limpiar todo"> </openiis-uploader>
 ```
 
-### 10. CV y Documentos
+### 10. Currículum y Documentos
 
 ```html
 <openiis-uploader
@@ -239,10 +271,13 @@ export class MyComponent {
   [config]="{
     maxFileSize: 10,
     allowedTypes: ['application/pdf', '.doc', '.docx'],
-    maxFiles: 3
+    maxFiles: 3,
   }"
   title="Carga tu CV y documentos"
   description="Documentos oficiales"
+  selectFile="Seleccionar archivos"
+  removeTooltipFile="Eliminar archivo"
+  clearAllText="Limpiar todo"
   (filesAdded)="onFilesAdded($event)"
 >
 </openiis-uploader>
@@ -258,10 +293,13 @@ export class MyComponent {
     allowedTypes: ['image/*'],
     maxFiles: 20,
     enableResize: true,
-    compressionQuality: 0.9
+    compressionQuality: 0.9,
   }"
   title="Carga tu portafolio"
   description="Galería de imágenes"
+  selectFile="Seleccionar archivos"
+  removeTooltipFile="Eliminar archivo"
+  clearAllText="Limpiar todo"
   (filesAdded)="onGalleryUploaded($event)"
 >
 </openiis-uploader>
@@ -270,7 +308,7 @@ export class MyComponent {
 ```typescript
 export class MyComponent {
   onGalleryUploaded(files: FileUploadItem[]): void {
-    console.log("Portafolio actualizado:", files);
+    console.log("Imágenes agregadas a galería:", files);
   }
 }
 ```
@@ -283,10 +321,13 @@ export class MyComponent {
   [config]="{
     maxFileSize: 25,
     allowedTypes: ['*'],
-    maxFiles: 15
+    maxFiles: 15,
   }"
   title="Cualquier tipo de archivo"
   description="Archivos múltiples"
+  selectFile="Seleccionar archivos"
+  removeTooltipFile="Eliminar archivo"
+  clearAllText="Limpiar todo"
   (filesAdded)="onFilesAdded($event)"
 >
 </openiis-uploader>
@@ -314,31 +355,33 @@ export class MyComponent {
 }
 ```
 
-### 14. Uploader con Configuración Avanzada
+### 14. Uploader con Manejo de Errores
 
 ```html
-<openiis-uploader
-  variant="image-preview"
-  [config]="{
-    maxFileSize: 15,
-    allowedTypes: ['image/*', 'video/*'],
-    maxFiles: 10,
-    enableResize: true,
-    compressionQuality: 0.8,
-    autoUpload: true,
-    uploadUrl: '/api/upload'
-  }"
-  title="Carga multimedia"
-  description="Imágenes y videos"
-  (filesAdded)="onMediaAdded($event)"
->
-</openiis-uploader>
+<openiis-uploader variant="basic" [config]="{ maxFileSize: 10, maxFiles: 5 }" title="Uploader con manejo de errores" (filesAdded)="onFilesAdded($event)" (fileRemoved)="onFileRemoved($event)" (filesCleared)="onFilesCleared()"> </openiis-uploader>
 ```
 
 ```typescript
 export class MyComponent {
-  onMediaAdded(files: FileUploadItem[]): void {
-    console.log("Archivos multimedia agregados:", files);
+  onUploadCompleted(files: FileUploadItem[]): void {
+    console.log("Archivos listos:", files);
+    this.showToastMessage("success");
+  }
+
+  onUploadError(error: { file: FileUploadItem; error: string }): void {
+    console.log("Error con archivo:", error);
+    this.showToastMessage("danger");
+  }
+
+  showToastMessage(type: string): void {
+    switch (type) {
+      case "success":
+        this.showSuccessToast = true;
+        break;
+      case "danger":
+        this.showDangerToast = true;
+        break;
+    }
   }
 }
 ```
