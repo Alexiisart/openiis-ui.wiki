@@ -63,9 +63,9 @@ import { OpeniisRadioButtonComponent } from 'openiis-ui';
 ### 1. Radio Button Básico
 
 ```html
-<openiis-radio-button label="Opción 1" value="option1" name="options" [checked]="selectedOption === 'option1'" (checkedChange)="onOptionChange($event)"> </openiis-radio-button>
+<openiis-radio-button label="Opción 1" value="option1" name="options" (checkedChange)="onOptionChange($event)"> </openiis-radio-button>
 
-<openiis-radio-button label="Opción 2" value="option2" name="options" [checked]="selectedOption === 'option2'" (checkedChange)="onOptionChange($event)"> </openiis-radio-button>
+<openiis-radio-button label="Opción 2" value="option2" name="options" (checkedChange)="onOptionChange($event)"> </openiis-radio-button>
 ```
 
 ```typescript
@@ -108,11 +108,11 @@ export class MyComponent {
 ### 3. Radio Button con Diferentes Tipos
 
 ```html
-<openiis-radio-button label="Aprobado" value="approved" name="status" type="success" [checked]="status === 'approved'" (checkedChange)="onStatusChange($event)"> </openiis-radio-button>
+<openiis-radio-button label="Aprobado" value="approved" name="status" type="success" (checkedChange)="onStatusChange($event)"> </openiis-radio-button>
 
-<openiis-radio-button label="Pendiente" value="pending" name="status" type="warning" [checked]="status === 'pending'" (checkedChange)="onStatusChange($event)"> </openiis-radio-button>
+<openiis-radio-button label="Pendiente" value="pending" name="status" type="warning" (checkedChange)="onStatusChange($event)"> </openiis-radio-button>
 
-<openiis-radio-button label="Rechazado" value="rejected" name="status" type="danger" [checked]="status === 'rejected'" (checkedChange)="onStatusChange($event)"> </openiis-radio-button>
+<openiis-radio-button label="Rechazado" value="rejected" name="status" type="danger" (checkedChange)="onStatusChange($event)"> </openiis-radio-button>
 ```
 
 ```typescript
@@ -152,13 +152,13 @@ export class MyComponent {
 ### 5. Radio Button con Diferentes Tamaños
 
 ```html
-<openiis-radio-button label="Pequeño" size="sm" value="small" name="size" [checked]="size === 'small'" (checkedChange)="onSizeChange($event)"> </openiis-radio-button>
+<openiis-radio-button label="Pequeño" size="sm" value="small" name="size" (checkedChange)="onSizeChange($event)"> </openiis-radio-button>
 
-<openiis-radio-button label="Mediano" size="md" value="medium" name="size" [checked]="size === 'medium'" (checkedChange)="onSizeChange($event)"> </openiis-radio-button>
+<openiis-radio-button label="Mediano" size="md" value="medium" name="size" (checkedChange)="onSizeChange($event)"> </openiis-radio-button>
 
-<openiis-radio-button label="Grande" size="lg" value="large" name="size" [checked]="size === 'large'" (checkedChange)="onSizeChange($event)"> </openiis-radio-button>
+<openiis-radio-button label="Grande" size="lg" value="large" name="size" (checkedChange)="onSizeChange($event)"> </openiis-radio-button>
 
-<openiis-radio-button label="Extra grande" size="xl" value="xl" name="size" [checked]="size === 'xl'" (checkedChange)="onSizeChange($event)"> </openiis-radio-button>
+<openiis-radio-button label="Extra grande" size="xl" value="xl" name="size" (checkedChange)="onSizeChange($event)"> </openiis-radio-button>
 ```
 
 ```typescript
@@ -175,7 +175,7 @@ export class MyComponent {
 ### 6. Radio Button con Accesibilidad
 
 ```html
-<openiis-radio-button label="Modo accesible" value="accessible" name="accessibility" ariaLabel="Activar modo de accesibilidad" ariaDescribedBy="accessibility-help" title="Haz clic para activar el modo de accesibilidad" [checked]="accessibilityMode === 'accessible'" (checkedChange)="onAccessibilityChange($event)" (focusEvent)="onFocus($event)" (blurEvent)="onBlur($event)"> </openiis-radio-button>
+<openiis-radio-button label="Modo accesible" value="accessible" name="accessibility" ariaLabel="Activar modo de accesibilidad" ariaDescribedBy="accessibility-help" title="Haz clic para activar el modo de accesibilidad" (checkedChange)="onAccessibilityChange($event)" (focusEvent)="onFocus($event)" (blurEvent)="onBlur($event)"> </openiis-radio-button>
 
 <div id="accessibility-help" class="sr-only">El modo de accesibilidad mejora la experiencia para usuarios con discapacidades</div>
 ```
@@ -217,9 +217,9 @@ export class MyComponent {
 ### 8. Radio Button con Textos de Ayuda
 
 ```html
-<openiis-radio-button label="Modo automático" value="auto" name="mode" helpText="El sistema ajustará automáticamente la configuración según tus preferencias" type="success" [checked]="mode === 'auto'" (checkedChange)="onModeChange($event)"> </openiis-radio-button>
+<openiis-radio-button label="Modo automático" value="auto" name="mode" helpText="El sistema ajustará automáticamente la configuración según tus preferencias" type="success" (checkedChange)="onModeChange($event)"> </openiis-radio-button>
 
-<openiis-radio-button label="Modo manual" value="manual" name="mode" helpText="Tendrás control total sobre todas las configuraciones" type="warning" [checked]="mode === 'manual'" (checkedChange)="onModeChange($event)"> </openiis-radio-button>
+<openiis-radio-button label="Modo manual" value="manual" name="mode" helpText="Tendrás control total sobre todas las configuraciones" type="warning" (checkedChange)="onModeChange($event)"> </openiis-radio-button>
 ```
 
 ```typescript
