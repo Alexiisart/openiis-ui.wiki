@@ -1,6 +1,6 @@
 # Button Group
 
-Grupo de botones para acciones relacionadas con selección única o múltiple y navegación por teclado.
+Contenedor para agrupar botones relacionados visualmente con estilos CSS aplicados automáticamente.
 
 ## 📦 Instalación
 
@@ -63,7 +63,7 @@ import { OpeniisButtonGroupComponent, OpeniisButtonComponent } from 'openiis-ui'
 ### 1. Grupo Básico
 
 ```html
-<openiis-button-group [selectedIndex]="selectedButton" (selectionChange)="onSelectionChange($event)">
+<openiis-button-group>
   <openiis-button text="Left" type="primary" (clickEvent)="onButtonClick(0)"> </openiis-button>
   <openiis-button text="Center" type="primary" (clickEvent)="onButtonClick(1)"> </openiis-button>
   <openiis-button text="Right" type="primary" (clickEvent)="onButtonClick(2)"> </openiis-button>
@@ -72,40 +72,34 @@ import { OpeniisButtonGroupComponent, OpeniisButtonComponent } from 'openiis-ui'
 
 ```typescript
 export class MyComponent {
-  selectedButton = 0;
-
-  onSelectionChange(index: number) {
-    console.log("Selected button:", index);
-    this.selectedButton = index;
-  }
-
   onButtonClick(index: number) {
     console.log("Button clicked:", index);
   }
 }
 ```
 
-### 2. Grupo con Selección Múltiple
+### 2. Grupo con Diferentes Tamaños
 
 ```html
-<openiis-button-group [multiple]="true" [selectedIndices]="selectedButtons" (selectionChange)="onMultipleSelectionChange($event)">
-  <openiis-button text="Option 1" type="secondary" (clickEvent)="onOptionClick(0)"> </openiis-button>
-  <openiis-button text="Option 2" type="secondary" (clickEvent)="onOptionClick(1)"> </openiis-button>
-  <openiis-button text="Option 3" type="secondary" (clickEvent)="onOptionClick(2)"> </openiis-button>
+<openiis-button-group size="sm">
+  <openiis-button text="Small" type="secondary" size="sm" (clickEvent)="onSmallClick(0)"> </openiis-button>
+  <openiis-button text="Small" type="secondary" size="sm" (clickEvent)="onSmallClick(1)"> </openiis-button>
+</openiis-button-group>
+
+<openiis-button-group size="lg">
+  <openiis-button text="Large" type="success" size="lg" (clickEvent)="onLargeClick(0)"> </openiis-button>
+  <openiis-button text="Large" type="success" size="lg" (clickEvent)="onLargeClick(1)"> </openiis-button>
 </openiis-button-group>
 ```
 
 ```typescript
 export class MyComponent {
-  selectedButtons: number[] = [];
-
-  onMultipleSelectionChange(indices: number[]) {
-    console.log("Selected buttons:", indices);
-    this.selectedButtons = indices;
+  onSmallClick(index: number) {
+    console.log("Small button clicked:", index);
   }
 
-  onOptionClick(index: number) {
-    console.log("Option clicked:", index);
+  onLargeClick(index: number) {
+    console.log("Large button clicked:", index);
   }
 }
 ```
@@ -113,22 +107,15 @@ export class MyComponent {
 ### 3. Grupo Vertical
 
 ```html
-<openiis-button-group orientation="vertical" [selectedIndex]="selectedVertical" (selectionChange)="onVerticalSelectionChange($event)">
-  <openiis-button text="Top" type="success" (clickEvent)="onVerticalClick(0)"> </openiis-button>
-  <openiis-button text="Middle" type="success" (clickEvent)="onVerticalClick(1)"> </openiis-button>
-  <openiis-button text="Bottom" type="success" (clickEvent)="onVerticalClick(2)"> </openiis-button>
+<openiis-button-group orientation="vertical" type="primary">
+  <openiis-button text="Top" type="primary" (clickEvent)="onVerticalClick(0)"> </openiis-button>
+  <openiis-button text="Middle" type="primary" (clickEvent)="onVerticalClick(1)"> </openiis-button>
+  <openiis-button text="Bottom" type="primary" (clickEvent)="onVerticalClick(2)"> </openiis-button>
 </openiis-button-group>
 ```
 
 ```typescript
 export class MyComponent {
-  selectedVertical = 0;
-
-  onVerticalSelectionChange(index: number) {
-    console.log("Vertical selection:", index);
-    this.selectedVertical = index;
-  }
-
   onVerticalClick(index: number) {
     console.log("Vertical button clicked:", index);
   }
@@ -138,22 +125,15 @@ export class MyComponent {
 ### 4. Grupo Separado
 
 ```html
-<openiis-button-group [separated]="true" [selectedIndex]="selectedSeparated" (selectionChange)="onSeparatedSelectionChange($event)">
-  <openiis-button text="Small" type="warning" size="sm" (clickEvent)="onSeparatedClick(0)"> </openiis-button>
-  <openiis-button text="Medium" type="warning" size="md" (clickEvent)="onSeparatedClick(1)"> </openiis-button>
-  <openiis-button text="Large" type="warning" size="lg" (clickEvent)="onSeparatedClick(2)"> </openiis-button>
+<openiis-button-group [separated]="true" type="warning">
+  <openiis-button text="Option 1" type="warning" (clickEvent)="onSeparatedClick(0)"> </openiis-button>
+  <openiis-button text="Option 2" type="warning" (clickEvent)="onSeparatedClick(1)"> </openiis-button>
+  <openiis-button text="Option 3" type="warning" (clickEvent)="onSeparatedClick(2)"> </openiis-button>
 </openiis-button-group>
 ```
 
 ```typescript
 export class MyComponent {
-  selectedSeparated = 1;
-
-  onSeparatedSelectionChange(index: number) {
-    console.log("Separated selection:", index);
-    this.selectedSeparated = index;
-  }
-
   onSeparatedClick(index: number) {
     console.log("Separated button clicked:", index);
   }
@@ -163,22 +143,15 @@ export class MyComponent {
 ### 5. Grupo de Ancho Completo
 
 ```html
-<openiis-button-group [fullWidth]="true" [selectedIndex]="selectedFullWidth" (selectionChange)="onFullWidthSelectionChange($event)">
-  <openiis-button text="List" type="info" iconLeft="list" (clickEvent)="onFullWidthClick(0)"> </openiis-button>
-  <openiis-button text="Grid" type="info" iconLeft="grid_view" (clickEvent)="onFullWidthClick(1)"> </openiis-button>
-  <openiis-button text="Cards" type="info" iconLeft="view_module" (clickEvent)="onFullWidthClick(2)"> </openiis-button>
+<openiis-button-group [fullWidth]="true" type="info">
+  <openiis-button text="List" type="info" iconLeft="list" [fullWidth]="true" (clickEvent)="onFullWidthClick(0)"> </openiis-button>
+  <openiis-button text="Grid" type="info" iconLeft="grid_view" [fullWidth]="true" (clickEvent)="onFullWidthClick(1)"> </openiis-button>
+  <openiis-button text="Cards" type="info" iconLeft="view_module" [fullWidth]="true" (clickEvent)="onFullWidthClick(2)"> </openiis-button>
 </openiis-button-group>
 ```
 
 ```typescript
 export class MyComponent {
-  selectedFullWidth = 0;
-
-  onFullWidthSelectionChange(index: number) {
-    console.log("Full width selection:", index);
-    this.selectedFullWidth = index;
-  }
-
   onFullWidthClick(index: number) {
     console.log("Full width button clicked:", index);
   }
@@ -188,7 +161,7 @@ export class MyComponent {
 ### 6. Grupo Deshabilitado
 
 ```html
-<openiis-button-group [disabled]="true" [selectedIndex]="selectedDisabled" (selectionChange)="onDisabledSelectionChange($event)">
+<openiis-button-group [disabled]="true" type="danger">
   <openiis-button text="Disabled 1" type="danger" [disabled]="true" (clickEvent)="onDisabledClick(0)"> </openiis-button>
   <openiis-button text="Disabled 2" type="danger" [disabled]="true" (clickEvent)="onDisabledClick(1)"> </openiis-button>
   <openiis-button text="Disabled 3" type="danger" [disabled]="true" (clickEvent)="onDisabledClick(2)"> </openiis-button>
@@ -197,13 +170,6 @@ export class MyComponent {
 
 ```typescript
 export class MyComponent {
-  selectedDisabled = -1;
-
-  onDisabledSelectionChange(index: number) {
-    console.log("Disabled selection:", index);
-    this.selectedDisabled = index;
-  }
-
   onDisabledClick(index: number) {
     console.log("Disabled button clicked:", index);
   }
@@ -213,7 +179,7 @@ export class MyComponent {
 ### 7. Grupo con Diferentes Tipos
 
 ```html
-<openiis-button-group type="primary" [selectedIndex]="selectedType" (selectionChange)="onTypeSelectionChange($event)">
+<openiis-button-group type="primary">
   <openiis-button text="Primary 1" type="primary" (clickEvent)="onTypeClick(0)"> </openiis-button>
   <openiis-button text="Primary 2" type="primary" (clickEvent)="onTypeClick(1)"> </openiis-button>
   <openiis-button text="Primary 3" type="primary" (clickEvent)="onTypeClick(2)"> </openiis-button>
@@ -222,13 +188,6 @@ export class MyComponent {
 
 ```typescript
 export class MyComponent {
-  selectedType = 0;
-
-  onTypeSelectionChange(index: number) {
-    console.log("Type selection:", index);
-    this.selectedType = index;
-  }
-
   onTypeClick(index: number) {
     console.log("Type button clicked:", index);
   }
@@ -245,37 +204,40 @@ type ButtonGroupType = "default" | "primary" | "success" | "warning" | "danger" 
 
 ## ⚡ Comportamiento
 
-- **Selección única**: Solo un botón seleccionado a la vez
-- **Selección múltiple**: Múltiples botones seleccionados
-- **Navegación por teclado**: Flechas para navegar, Enter/Space para seleccionar
+- **Contenedor CSS**: Solo aplica clases CSS al contenedor
+- **Sin lógica automática**: No maneja automáticamente la selección
 - **Orientación**: Horizontal o vertical
-- **Estados**: Normal, hover, focus, selected, disabled
-- **Accesibilidad**: Soporte completo para ARIA
+- **Estados**: Normal, disabled
+- **Accesibilidad**: Atributos ARIA básicos
 
 ## ✅ Características
 
-- ✅ Selección única y múltiple
+- ✅ Contenedor visual para botones
 - ✅ Orientación horizontal y vertical
 - ✅ 6 tipos visuales diferentes
 - ✅ 5 tamaños configurables
-- ✅ Navegación por teclado
 - ✅ Ancho completo opcional
 - ✅ Separación entre botones
 - ✅ Estados disabled
 - ✅ Completamente responsive
 - ✅ Integración con temas Openiis UI
-- ✅ Accesibilidad completa
-- ✅ Eventos detallados
+- ✅ Atributos ARIA básicos
+
+## ⚠️ Notas Importantes
+
+- **No maneja selección automática**: La lógica de selección debe implementarse manualmente
+- **Solo contenedor visual**: Aplica estilos CSS pero no interacción
+- **Botones independientes**: Cada botón maneja sus propios eventos
+- **Sin eventos automáticos**: Los eventos deben manejarse en cada botón individual
 
 ## 🚨 Solución de Problemas
 
-| Problema                           | Solución                                                      |
-| ---------------------------------- | ------------------------------------------------------------- |
-| Botones no responden               | Verifica que el grupo no esté `disabled`                      |
-| Selección no funciona              | Verifica `selectedIndex` o `selectedIndices`                  |
-| Navegación por teclado no funciona | Verifica que los botones tengan focus                         |
-| Estilos no se aplican              | Asegúrate de que el tema Openiis UI esté configurado          |
-| Orientación incorrecta             | Verifica que `orientation` esté en ['horizontal', 'vertical'] |
+| Problema               | Solución                                                              |
+| ---------------------- | --------------------------------------------------------------------- |
+| Botones no responden   | Verifica que los botones individuales tengan sus eventos configurados |
+| Estilos no se aplican  | Asegúrate de que el tema Openiis UI esté configurado                  |
+| Orientación incorrecta | Verifica que `orientation` esté en ['horizontal', 'vertical']         |
+| Selección no funciona  | Implementa la lógica de selección manualmente en cada botón           |
 
 ## 🐞 Reportar Problemas
 
