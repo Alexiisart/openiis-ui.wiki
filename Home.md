@@ -7,17 +7,6 @@
 
 > **Una biblioteca completa de componentes Angular modernos y accesibles, construida con la última sintaxis de Angular 19+ y control flow blocks.**
 
-## 🎯 Características Principales
-
-- 🚀 **Angular 19.2** con la sintaxis más moderna
-- 🧩 **Standalone Components** - Sin módulos
-- ♿ **Accesibilidad** completa (ARIA)
-- 🎨 **Customizable** - CSS Variables y temas
-- 📱 **Responsivo** por defecto
-- 🔒 **TypeScript** estricto
-- 🌐 **Internacionalización** (i18n)
-
----
 
 ## 📦 Instalación
 
