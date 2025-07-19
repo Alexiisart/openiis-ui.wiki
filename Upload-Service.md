@@ -18,7 +18,7 @@ El `OpeniisUploadService` proporciona una gestión completa de archivos locales 
 ## Importación
 
 ```typescript
-import { OpeniisUploadService, UploadConfig, FileUploadItem } from "./services/upload.service";
+import { OpeniisUploadService, UploadConfig, FileUploadItem } from "openiis-ui";
 ```
 
 ## Uso Básico
@@ -27,7 +27,7 @@ import { OpeniisUploadService, UploadConfig, FileUploadItem } from "./services/u
 
 ```typescript
 import { Component } from "@angular/core";
-import { OpeniisUploadService, UploadConfig, FileUploadItem } from "../services/upload.service";
+import { OpeniisUploadService, UploadConfig, FileUploadItem } from "openiis-ui";
 
 @Component({
   selector: "app-file-manager",
@@ -168,7 +168,7 @@ interface FileUploadItem {
 ```typescript
 import { Component, OnInit, OnDestroy } from "@angular/core";
 import { Subscription } from "rxjs";
-import { OpeniisUploadService, UploadConfig, FileUploadItem } from "../services/upload.service";
+import { OpeniisUploadService, UploadConfig, FileUploadItem } from "openiis-ui";
 
 @Component({
   selector: "app-advanced-file-manager",
